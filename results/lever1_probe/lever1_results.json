@@ -1,0 +1,60 @@
+{
+  "n_dev": 600,
+  "tot_m0": 33,
+  "tot_m01": 46,
+  "empty_total": 326,
+  "empty_fpr_before": 0.950920245398773,
+  "empty_fpr_after": 0.07975460122699386,
+  "empty_pix_before": 0.09134055187491152,
+  "empty_pix_after": 0.000982325853497298,
+  "before": {
+    "random1": {
+      "rec01": 2,
+      "new_fp_per_img": 0.8133333333333334,
+      "delta_dice": -0.02775541329046611
+    },
+    "respeak1": {
+      "rec0": 2,
+      "rec01": 3,
+      "new_fp_per_img": 0.745,
+      "delta_dice": -0.023873719281239447
+    },
+    "oracle1": {
+      "rec0": 9,
+      "rec01": 15,
+      "new_fp_per_img": 0.023333333333333334,
+      "delta_dice": 0.008604940096554487
+    },
+    "oracle1_skip": {
+      "rec0": 9,
+      "rec01": 15,
+      "new_fp_per_img": 0.005,
+      "delta_dice": 0.006184179668659477
+    }
+  },
+  "after": {
+    "random1": {
+      "rec01": 0,
+      "new_fp_per_img": 0.04666666666666667,
+      "delta_dice": -0.00022980173813714227
+    },
+    "respeak1": {
+      "rec0": 0,
+      "rec01": 0,
+      "new_fp_per_img": 0.023333333333333334,
+      "delta_dice": -0.0002537509741615677
+    },
+    "oracle1": {
+      "rec0": 0,
+      "rec01": 0,
+      "new_fp_per_img": 0.0,
+      "delta_dice": 0.0
+    },
+    "oracle1_skip": {
+      "rec0": 0,
+      "rec01": 0,
+      "new_fp_per_img": 0.0,
+      "delta_dice": 0.0
+    }
+  }
+}

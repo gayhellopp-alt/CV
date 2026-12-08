@@ -1,0 +1,117 @@
+{
+  "latency_benchmark": {
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "n_warmup": 10,
+    "n_measure": 100,
+    "mean_boxes_per_img": 1.37,
+    "peak_vram_mb": 2884.8,
+    "sinet_v2_plus_boxes": {
+      "mean_ms": 22.75,
+      "median_ms": 22.29,
+      "p95_ms": 27.55
+    },
+    "sam_vit_b_image_encoder": {
+      "mean_ms": 240.86,
+      "median_ms": 240.83,
+      "p95_ms": 243.97
+    },
+    "sam_mask_decoder_m3_plus_fb": {
+      "mean_ms": 8.06,
+      "median_ms": 7.75,
+      "p95_ms": 10.52
+    },
+    "full_end_to_end": {
+      "mean_ms": 271.67,
+      "median_ms": 271.2,
+      "p95_ms": 278.65
+    },
+    "fps_end_to_end_median": 3.69
+  },
+  "ppt_visuals": {
+    "case1_boundary_refinement_win.png": {
+      "id": "4560",
+      "sinet_dice": 0.7107,
+      "sinet_biou": 0.382,
+      "frozen_dice": 0.9166,
+      "jitter_no_empty_dice": 0.9346,
+      "real_pred_dice": 0.9448,
+      "real_pred_biou": 0.5858,
+      "real_pred_fb_dice": 0.7107,
+      "iou_vs_sinet": 0.5936,
+      "empty_fp_pixels": {
+        "frozen": 0,
+        "jitter_no_empty": 0,
+        "real_pred": 0
+      },
+      "path": "D:\\CV2\\results\\ppt_visuals\\case1_boundary_refinement_win.png"
+    },
+    "case2_empty_box_fp_eliminated.png": {
+      "id": "3986",
+      "sinet_dice": 0.6177,
+      "sinet_biou": 0.3132,
+      "frozen_dice": 0.5939,
+      "jitter_no_empty_dice": 0.7903,
+      "real_pred_dice": 0.8671,
+      "real_pred_biou": 0.6656,
+      "real_pred_fb_dice": 0.6177,
+      "iou_vs_sinet": 0.49,
+      "empty_fp_pixels": {
+        "frozen": 2838,
+        "jitter_no_empty": 2880,
+        "real_pred": 0
+      },
+      "path": "D:\\CV2\\results\\ppt_visuals\\case2_empty_box_fp_eliminated.png"
+    },
+    "case3_fallback_prevents_degradation.png": {
+      "id": "4212",
+      "sinet_dice": 0.954,
+      "sinet_biou": 0.7912,
+      "frozen_dice": 0.6336,
+      "jitter_no_empty_dice": 0.5819,
+      "real_pred_dice": 0.6005,
+      "real_pred_biou": 0.3576,
+      "real_pred_fb_dice": 0.954,
+      "iou_vs_sinet": 0.4219,
+      "empty_fp_pixels": {
+        "frozen": 0,
+        "jitter_no_empty": 0,
+        "real_pred": 0
+      },
+      "path": "D:\\CV2\\results\\ppt_visuals\\case3_fallback_prevents_degradation.png"
+    },
+    "case4_upstream_localization_limit.png": {
+      "id": "4977",
+      "sinet_dice": 0.1382,
+      "sinet_biou": 0.0746,
+      "frozen_dice": 0.0324,
+      "jitter_no_empty_dice": 0.0896,
+      "real_pred_dice": 0.0407,
+      "real_pred_biou": 0.0269,
+      "real_pred_fb_dice": 0.1382,
+      "iou_vs_sinet": 0.2192,
+      "empty_fp_pixels": {
+        "frozen": 0,
+        "jitter_no_empty": 0,
+        "real_pred": 0
+      },
+      "path": "D:\\CV2\\results\\ppt_visuals\\case4_upstream_localization_limit.png"
+    },
+    "case5_refinement_accepted_by_fb.png": {
+      "id": "4650",
+      "sinet_dice": 0.8797,
+      "sinet_biou": 0.3864,
+      "frozen_dice": 0.9495,
+      "jitter_no_empty_dice": 0.9441,
+      "real_pred_dice": 0.9669,
+      "real_pred_biou": 0.7148,
+      "real_pred_fb_dice": 0.9669,
+      "iou_vs_sinet": 0.7959,
+      "empty_fp_pixels": {
+        "frozen": 1177,
+        "jitter_no_empty": 1430,
+        "real_pred": 0
+      },
+      "path": "D:\\CV2\\results\\ppt_visuals\\case5_refinement_accepted_by_fb.png"
+    }
+  }
+}

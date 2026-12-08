@@ -1,0 +1,33 @@
+# Python / OS / IDE
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large datasets & archives (re-download via scripts/download_assets.py)
+data/NC4K/
+data/COD10K/
+data/*.zip
+# Contains machine-specific absolute paths; deterministically regenerated with seed=20261203
+data/nc4k_splits.json
+
+# Pretrained weights & third-party cloned repos
+checkpoints/
+third_party/
+
+# Cached SAM embeddings & intermediate SINet masks (~10 GB)
+cache/
+
+# Model checkpoints & large scratch/exploratory artifacts
+*.pth
+*.pt
+overnight_run.log
+results/smoke_test/
+results/sam3_homework/
+results/day12_dev/dev_per_image.json
+scripts/run_sam3_homework.py

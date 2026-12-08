@@ -1,0 +1,68 @@
+====================================================================================
+DAY 1-2 UNSEEN NC4K-DEV DIAGNOSIS SUMMARY (N = 600 images, 682 instances)
+====================================================================================
+Single-object imgs: 546 (91.0%) | Multi-object imgs: 54 (9.0%)
+Base-352 (raw sigmoid>=0.5): Dice = 0.7934, MAE = 0.0501
+Base-352 (official minmax>=0.5): Dice = 0.7935, MAE = 0.0502
+
+[1] NATURAL FIRST-ROUND MISSES (Base-352 raw sigmoid >= 0.5)
+  All instances:        c=0:   33/682 (4.84%) | c<0.1:   46/682 (6.74%)
+  Single-object imgs:   c=0:   10 | c<0.1:   15
+  Multi-object imgs:    c=0:   23 | c<0.1:   31 (of which secondary miss when >=1 found: c=0: 23, c<0.1: 31)
+
+[2] LEVER 1 DIAGNOSTIC: PURE-BACKGROUND EMPTY WINDOW HALLUCINATION
+  minmax_0.5   | Empty windows:  326 | Triggered FPR:  97.24% | Mean FP pixel ratio:   9.21%
+  raw_0.3      | Empty windows:  326 | Triggered FPR:  96.32% | Mean FP pixel ratio:  10.98%
+  raw_0.5      | Empty windows:  326 | Triggered FPR:  95.09% | Mean FP pixel ratio:   9.13%
+  raw_0.7      | Empty windows:  326 | Triggered FPR:  92.02% | Mean FP pixel ratio:   7.53%
+  raw_0.85     | Empty windows:  326 | Triggered FPR:  88.34% | Mean FP pixel ratio:   6.08%
+
+[3] GLOBAL EQUAL-COMPUTE ATTRIBUTION BASELINES (vs Base-352 raw >= 0.5)
+  Base-352 (1x)        | Rec(c=0):   0/33 (  0.0%) | Rec(c<0.1):   0/46 (  0.0%) | Dice: 0.7934 (+0.0000) | MAE: 0.0501 | FP/img: 0.958
+  TTA-352 hflip (2x)   | Rec(c=0):   0/33 (  0.0%) | Rec(c<0.1):   0/46 (  0.0%) | Dice: 0.8012 (+0.0079) | MAE: 0.0483 | FP/img: 0.845
+  HiRes-480 (1.86x)    | Rec(c=0):   0/33 (  0.0%) | Rec(c<0.1):   2/46 (  4.3%) | Dice: 0.7882 (-0.0052) | MAE: 0.0538 | FP/img: 1.447
+  HiRes-512 (2.11x)    | Rec(c=0):   4/33 ( 12.1%) | Rec(c<0.1):   6/46 ( 13.0%) | Dice: 0.7770 (-0.0164) | MAE: 0.0576 | FP/img: 1.605
+
+[4A] 1-WINDOW POLICIES (raw sigmoid >= 0.5 + IoP DEDUP — PRIMARY)
+  Random-1 (20-seed mean±sd)     | Call: 100.0% | Rec(c=0):   1.2±1.1 (  3.8%) | Rec(c<0.1):   2.0±1.1 (  4.5%) | NewFP/img: 0.829 | dDice: -0.0317
+  Center-1                       | Call: 100.0% | Rec(c=0):   0/33 (  0.0%, 0 imgs) | Rec(c<0.1):   1/46 (  2.2%, 1 imgs) | SecRec(c<0.1):  0/31 | NewFP/img: 0.238 | dDice: -0.0023
+  Naive-Entropy-1 (trap check)   | Call: 100.0% | Rec(c=0):   1/33 (  3.0%, 1 imgs) | Rec(c<0.1):   1/46 (  2.2%, 1 imgs) | SecRec(c<0.1):  0/31 | NewFP/img: 0.348 | dDice: -0.0017
+  Masked-Entropy-1 (outside M0)  | Call: 100.0% | Rec(c=0):   2/33 (  6.1%, 2 imgs) | Rec(c<0.1):   4/46 (  8.7%, 4 imgs) | SecRec(c<0.1):  2/31 | NewFP/img: 0.983 | dDice: -0.0374
+  Masked-ResPeak-Max-1           | Call: 100.0% | Rec(c=0):   2/33 (  6.1%, 2 imgs) | Rec(c<0.1):   3/46 (  6.5%, 3 imgs) | SecRec(c<0.1):  2/31 | NewFP/img: 0.745 | dDice: -0.0239
+  Masked-ResPeak-Top1%-1         | Call: 100.0% | Rec(c=0):   0/33 (  0.0%, 0 imgs) | Rec(c<0.1):   2/46 (  4.3%, 2 imgs) | SecRec(c<0.1):  1/31 | NewFP/img: 0.717 | dDice: -0.0192
+  Masked-SgPeak-1 (coarse)       | Call: 100.0% | Rec(c=0):   1/33 (  3.0%, 1 imgs) | Rec(c<0.1):   2/46 (  4.3%, 2 imgs) | SecRec(c<0.1):  1/31 | NewFP/img: 0.582 | dDice: -0.0164
+  Oracle-1 (forced 1 win)        | Call: 100.0% | Rec(c=0):   9/33 ( 27.3%, 8 imgs) | Rec(c<0.1):  15/46 ( 32.6%, 14 imgs) | SecRec(c<0.1): 10/31 | NewFP/img: 0.023 | dDice: +0.0086
+  Oracle-1 (with ideal skip)     | Call:   2.3% | Rec(c=0):   9/33 ( 27.3%, 8 imgs) | Rec(c<0.1):  15/46 ( 32.6%, 14 imgs) | SecRec(c<0.1): 10/31 | NewFP/img: 0.005 | dDice: +0.0062
+  Oracle-9 (all 9 windows union) | Call: 900.0% | Rec(c=0):  10/33 ( 30.3%) | Rec(c<0.1):  17/46 ( 37.0%)
+
+[4B] LEVER 3 ABLATION: NAIVE UNION DEDUP (raw sigmoid >= 0.5)
+  Random-1 (20-seed mean±sd)     | Call: 100.0% | Rec(c=0):   1.2±1.1 (  3.8%) | Rec(c<0.1):   2.0±1.1 (  4.5%) | NewFP/img: 1.582 | dDice: -0.0321
+  Center-1                       | Call: 100.0% | Rec(c=0):   0/33 (  0.0%, 0 imgs) | Rec(c<0.1):   1/46 (  2.2%, 1 imgs) | SecRec(c<0.1):  0/31 | NewFP/img: 0.988 | dDice: +0.0002
+  Naive-Entropy-1 (trap check)   | Call: 100.0% | Rec(c=0):   1/33 (  3.0%, 1 imgs) | Rec(c<0.1):   1/46 (  2.2%, 1 imgs) | SecRec(c<0.1):  0/31 | NewFP/img: 1.170 | dDice: -0.0011
+  Masked-Entropy-1 (outside M0)  | Call: 100.0% | Rec(c=0):   2/33 (  6.1%, 2 imgs) | Rec(c<0.1):   4/46 (  8.7%, 4 imgs) | SecRec(c<0.1):  2/31 | NewFP/img: 1.730 | dDice: -0.0376
+  Masked-ResPeak-Max-1           | Call: 100.0% | Rec(c=0):   2/33 (  6.1%, 2 imgs) | Rec(c<0.1):   3/46 (  6.5%, 3 imgs) | SecRec(c<0.1):  2/31 | NewFP/img: 1.523 | dDice: -0.0238
+  Masked-ResPeak-Top1%-1         | Call: 100.0% | Rec(c=0):   0/33 (  0.0%, 0 imgs) | Rec(c<0.1):   2/46 (  4.3%, 2 imgs) | SecRec(c<0.1):  1/31 | NewFP/img: 1.547 | dDice: -0.0200
+  Masked-SgPeak-1 (coarse)       | Call: 100.0% | Rec(c=0):   1/33 (  3.0%, 1 imgs) | Rec(c<0.1):   2/46 (  4.3%, 2 imgs) | SecRec(c<0.1):  1/31 | NewFP/img: 1.400 | dDice: -0.0176
+  Oracle-1 (forced 1 win)        | Call: 100.0% | Rec(c=0):   9/33 ( 27.3%, 8 imgs) | Rec(c<0.1):  15/46 ( 32.6%, 14 imgs) | SecRec(c<0.1): 10/31 | NewFP/img: 0.327 | dDice: +0.0152
+  Oracle-1 (with ideal skip)     | Call:   2.3% | Rec(c=0):   9/33 ( 27.3%, 8 imgs) | Rec(c<0.1):  15/46 ( 32.6%, 14 imgs) | SecRec(c<0.1): 10/31 | NewFP/img: 0.008 | dDice: +0.0061
+  Oracle-9 (all 9 windows union) | Call: 900.0% | Rec(c=0):  10/33 ( 30.3%) | Rec(c<0.1):  17/46 ( 37.0%)
+
+[4C] STRICTER THRESHOLD CHECK: raw sigmoid >= 0.7 + IoP DEDUP
+  Random-1 (20-seed mean±sd)     | Call: 100.0% | Rec(c=0):   1.6±1.3 (  4.7%) | Rec(c<0.1):   2.4±1.3 (  5.1%) | NewFP/img: 0.800 | dDice: -0.0264
+  Center-1                       | Call: 100.0% | Rec(c=0):   0/33 (  0.0%, 0 imgs) | Rec(c<0.1):   1/46 (  2.2%, 1 imgs) | SecRec(c<0.1):  0/31 | NewFP/img: 0.220 | dDice: -0.0012
+  Naive-Entropy-1 (trap check)   | Call: 100.0% | Rec(c=0):   0/33 (  0.0%, 0 imgs) | Rec(c<0.1):   0/46 (  0.0%, 0 imgs) | SecRec(c<0.1):  0/31 | NewFP/img: 0.360 | dDice: -0.0009
+  Masked-Entropy-1 (outside M0)  | Call: 100.0% | Rec(c=0):   1/33 (  3.0%, 1 imgs) | Rec(c<0.1):   3/46 (  6.5%, 3 imgs) | SecRec(c<0.1):  2/31 | NewFP/img: 1.008 | dDice: -0.0321
+  Masked-ResPeak-Max-1           | Call: 100.0% | Rec(c=0):   3/33 (  9.1%, 3 imgs) | Rec(c<0.1):   4/46 (  8.7%, 4 imgs) | SecRec(c<0.1):  2/31 | NewFP/img: 0.742 | dDice: -0.0204
+  Masked-ResPeak-Top1%-1         | Call: 100.0% | Rec(c=0):   0/33 (  0.0%, 0 imgs) | Rec(c<0.1):   2/46 (  4.3%, 2 imgs) | SecRec(c<0.1):  1/31 | NewFP/img: 0.693 | dDice: -0.0161
+  Masked-SgPeak-1 (coarse)       | Call: 100.0% | Rec(c=0):   1/33 (  3.0%, 1 imgs) | Rec(c<0.1):   2/46 (  4.3%, 2 imgs) | SecRec(c<0.1):  1/31 | NewFP/img: 0.577 | dDice: -0.0143
+  Oracle-1 (forced 1 win)        | Call: 100.0% | Rec(c=0):   9/33 ( 27.3%, 8 imgs) | Rec(c<0.1):  15/46 ( 32.6%, 14 imgs) | SecRec(c<0.1): 10/31 | NewFP/img: 0.020 | dDice: +0.0067
+  Oracle-1 (with ideal skip)     | Call:   2.3% | Rec(c=0):   9/33 ( 27.3%, 8 imgs) | Rec(c<0.1):  15/46 ( 32.6%, 14 imgs) | SecRec(c<0.1): 10/31 | NewFP/img: 0.002 | dDice: +0.0064
+  Oracle-9 (all 9 windows union) | Call: 900.0% | Rec(c=0):  10/33 ( 30.3%) | Rec(c<0.1):  17/46 ( 37.0%)
+
+[5] SKIP-THRESHOLD PARETO CURVE: Masked-ResPeak-Max (raw>=0.5 + IoP)
+  ResPeak-Max (r≈0.1, τ=0.481)   | Call:  10.0% | Rec(c=0):   0/33 (  0.0%, 0 imgs) | Rec(c<0.1):   0/46 (  0.0%, 0 imgs) | SecRec(c<0.1):  0/31 | NewFP/img: 0.103 | dDice: -0.0021
+  ResPeak-Max (r≈0.2, τ=0.455)   | Call:  20.0% | Rec(c=0):   0/33 (  0.0%, 0 imgs) | Rec(c<0.1):   0/46 (  0.0%, 0 imgs) | SecRec(c<0.1):  0/31 | NewFP/img: 0.203 | dDice: -0.0035
+  ResPeak-Max (r≈0.3, τ=0.431)   | Call:  30.0% | Rec(c=0):   0/33 (  0.0%, 0 imgs) | Rec(c<0.1):   0/46 (  0.0%, 0 imgs) | SecRec(c<0.1):  0/31 | NewFP/img: 0.292 | dDice: -0.0052
+  ResPeak-Max (r≈0.5, τ=0.359)   | Call:  50.0% | Rec(c=0):   0/33 (  0.0%, 0 imgs) | Rec(c<0.1):   1/46 (  2.2%, 1 imgs) | SecRec(c<0.1):  1/31 | NewFP/img: 0.427 | dDice: -0.0081
+  ResPeak-Max (r≈0.7, τ=0.242)   | Call:  70.0% | Rec(c=0):   2/33 (  6.1%, 2 imgs) | Rec(c<0.1):   3/46 (  6.5%, 3 imgs) | SecRec(c<0.1):  2/31 | NewFP/img: 0.553 | dDice: -0.0113
+  ResPeak-Max (r≈1.0, τ=-1.000)  | Call: 100.0% | Rec(c=0):   2/33 (  6.1%, 2 imgs) | Rec(c<0.1):   3/46 (  6.5%, 3 imgs) | SecRec(c<0.1):  2/31 | NewFP/img: 0.745 | dDice: -0.0239

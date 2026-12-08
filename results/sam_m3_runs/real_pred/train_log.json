@@ -1,0 +1,192 @@
+{
+  "mode": "real_pred",
+  "box_field": "real_pred_boxes",
+  "use_boundary_weight": false,
+  "epochs": 15,
+  "batch_size": 8,
+  "total_steps": 3945,
+  "lr": 5e-05,
+  "seed": 42,
+  "best_epoch": 10,
+  "best_cal_dice": 0.82946,
+  "total_elapsed_sec": 1050.1,
+  "box_status_counts_train_fit": {
+    "single_instance": 2071,
+    "empty": 662,
+    "ambiguous_multi": 113,
+    "low_cov_fragment": 1023
+  },
+  "history": [
+    {
+      "epoch": 0,
+      "cal_dice": 0.805572727129121,
+      "cal_biou": 0.5039856471041009,
+      "n_cal": 400
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.27204,
+      "cal_dice": 0.8097,
+      "cal_biou": 0.5023,
+      "epoch_sec": 69.2,
+      "peak_vram_mb": 1318.1,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "lr": 5e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.23366,
+      "cal_dice": 0.81041,
+      "cal_biou": 0.52174,
+      "epoch_sec": 73.2,
+      "peak_vram_mb": 1319.1,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "lr": 4.91e-05
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.21846,
+      "cal_dice": 0.81893,
+      "cal_biou": 0.52958,
+      "epoch_sec": 70.2,
+      "peak_vram_mb": 1319.1,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "lr": 4.71e-05
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.20485,
+      "cal_dice": 0.826,
+      "cal_biou": 0.53953,
+      "epoch_sec": 69.1,
+      "peak_vram_mb": 1319.1,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "lr": 4.42e-05
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.19621,
+      "cal_dice": 0.8249,
+      "cal_biou": 0.53598,
+      "epoch_sec": 69.0,
+      "peak_vram_mb": 1319.1,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "lr": 4.03e-05
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.18672,
+      "cal_dice": 0.82782,
+      "cal_biou": 0.54196,
+      "epoch_sec": 69.2,
+      "peak_vram_mb": 1319.1,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "lr": 3.58e-05
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.17814,
+      "cal_dice": 0.82771,
+      "cal_biou": 0.54861,
+      "epoch_sec": 72.4,
+      "peak_vram_mb": 1319.1,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "lr": 3.08e-05
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.17006,
+      "cal_dice": 0.8154,
+      "cal_biou": 0.53312,
+      "epoch_sec": 70.3,
+      "peak_vram_mb": 1319.1,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "lr": 2.56e-05
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.16136,
+      "cal_dice": 0.82814,
+      "cal_biou": 0.54867,
+      "epoch_sec": 69.1,
+      "peak_vram_mb": 1319.1,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "lr": 2.04e-05
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.15308,
+      "cal_dice": 0.82946,
+      "cal_biou": 0.54982,
+      "epoch_sec": 69.0,
+      "peak_vram_mb": 1319.1,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "lr": 1.55e-05
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.14667,
+      "cal_dice": 0.82554,
+      "cal_biou": 0.54642,
+      "epoch_sec": 69.0,
+      "peak_vram_mb": 1319.1,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "lr": 1.12e-05
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.14107,
+      "cal_dice": 0.82719,
+      "cal_biou": 0.54836,
+      "epoch_sec": 70.4,
+      "peak_vram_mb": 1319.1,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "lr": 7.5e-06
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.13697,
+      "cal_dice": 0.82701,
+      "cal_biou": 0.54882,
+      "epoch_sec": 71.3,
+      "peak_vram_mb": 1319.1,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "lr": 4.8e-06
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.13387,
+      "cal_dice": 0.8263,
+      "cal_biou": 0.54843,
+      "epoch_sec": 69.6,
+      "peak_vram_mb": 1319.1,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "lr": 3.1e-06
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.13288,
+      "cal_dice": 0.8269,
+      "cal_biou": 0.54874,
+      "epoch_sec": 69.0,
+      "peak_vram_mb": 1319.1,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "lr": 2.5e-06
+    }
+  ]
+}

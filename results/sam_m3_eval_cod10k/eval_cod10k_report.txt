@@ -1,0 +1,108 @@
+==========================================================================================================================================
+ZERO-SHOT CROSS-DATASET EVALUATION | COD10K-test CLEAN (N=2024, 2 official overlap imgs excluded) | Frozen tau=0.70 (from NC4K train_cal)
+==========================================================================================================================================
+Method                                 |   Dice (dSINet)  (dRow4) |   BIoU    BF1 |     Sa     mE     wF    MAE |  Sev   Imp/Deg |    Rev(D/I) |  CC(+m0/+m01/+oth/-L/FP)
+------------------------------------------------------------------------------------------------------------------------------------------
+1_SINet_V2                             | 0.7341  +0.0000  -0.0119 | 0.4758 0.6914 | 0.8151 0.8871 0.6797 0.0368 |    0    0/0    |   0(  0/  0) |           +0/+0/+0/-0/+0
+2_GT_CCBox_Frozen_m3                   | 0.8312  +0.0971  +0.0852 | 0.6250 0.8204 | 0.8665 0.8985 0.7753 0.0514 |  254 1515/507  |   0(  0/  0) | +696/+837/+792/-175/-417
+3_PredBox_Frozen_m3_NoFB               | 0.7412  +0.0071  -0.0048 | 0.5209 0.6859 | 0.8166 0.8682 0.6867 0.0462 |  180 1263/710  |   0(  0/  0) |    +6/+11/+297/-103/+255
+4_PredBox_Frozen_m3_FB(0.70)           | 0.7460  +0.0119  +0.0000 | 0.5153 0.6998 | 0.8228 0.8818 0.6912 0.0382 |   11  894/356  | 763(354/369) |         +4/+5/+87/-8/+73
+jitter_gt_no_empty__NoFB               | 0.7515  +0.0175  +0.0056 | 0.5332 0.7112 | 0.8236 0.8855 0.7033 0.0382 |  132 1383/590  |   0(  0/  0) |    +28/+43/+313/-81/+119
+jitter_gt_no_empty__SharedFB(0.70)     | 0.7481  +0.0140  +0.0021 | 0.5212 0.7117 | 0.8238 0.8891 0.6959 0.0351 |    6  960/292  | 762(298/423) |      +20/+26/+89/-10/+58
+jitter_gt_matched__NoFB                | 0.7587  +0.0247  +0.0127 | 0.5476 0.7214 | 0.8310 0.8926 0.7265 0.0337 |  118 1453/515  |   0(  0/  0) |    +21/+33/+341/-80/-561
+jitter_gt_matched__SharedFB(0.70)      | 0.7498  +0.0158  +0.0039 | 0.5263 0.7160 | 0.8262 0.8911 0.7043 0.0340 |    4 1005/236  | 770(279/448) |      +8/+13/+92/-12/-176
+jitter_gt_paired__NoFB                 | 0.7547  +0.0206  +0.0087 | 0.5436 0.7185 | 0.8294 0.8850 0.7263 0.0335 |  151 1387/585  |   0(  0/  0) |   +25/+37/+320/-100/-796
+jitter_gt_paired__SharedFB(0.70)       | 0.7486  +0.0146  +0.0026 | 0.5219 0.7133 | 0.8255 0.8902 0.7031 0.0341 |    5  935/250  | 826(335/452) |     +12/+18/+79/-12/-244
+real_pred__NoFB                        | 0.7572  +0.0231  +0.0112 | 0.5449 0.7209 | 0.8296 0.8843 0.7166 0.0369 |  156 1397/580  |   0(  0/  0) |    +46/+64/+329/-91/-524
+real_pred__SharedFB(0.70)              | 0.7481  +0.0140  +0.0021 | 0.5217 0.7142 | 0.8245 0.8901 0.6998 0.0346 |    7  920/246  | 851(334/477) |     +18/+23/+76/-10/-215
+real_pred_boundary__NoFB               | 0.7564  +0.0224  +0.0105 | 0.5448 0.7220 | 0.8322 0.8798 0.7100 0.0367 |  166 1365/611  |   0(  0/  0) |   +55/+75/+342/-100/-413
+real_pred_boundary__SharedFB(0.70)     | 0.7471  +0.0130  +0.0011 | 0.5202 0.7136 | 0.8249 0.8879 0.6952 0.0352 |    7  883/254  | 876(357/482) |      +17/+23/+74/-9/-149
+
+[PAIRED BOOTSTRAP 95% CIs on COD10K-test CLEAN (N=2,024)]
+  3_PredBox_Frozen_m3_NoFB               | dDice vs SINet: +0.0071 [0.0024, 0.01198] | dDice vs Row4: -0.0048 [-0.00919, -0.00016]
+  jitter_gt_no_empty__NoFB               | dDice vs SINet: +0.0175 [0.0133, 0.02179] | dDice vs Row4: +0.0056 [0.0015, 0.00975]
+  jitter_gt_no_empty__SharedFB(0.70)     | dDice vs SINet: +0.0140 [0.01255, 0.01546] | dDice vs Row4: +0.0021 [0.0008, 0.00344]
+  jitter_gt_matched__NoFB                | dDice vs SINet: +0.0247 [0.02041, 0.02899] | dDice vs Row4: +0.0127 [0.00874, 0.0169]
+  jitter_gt_matched__SharedFB(0.70)      | dDice vs SINet: +0.0158 [0.01429, 0.01715] | dDice vs Row4: +0.0039 [0.00258, 0.00505]
+  jitter_gt_paired__NoFB                 | dDice vs SINet: +0.0206 [0.01583, 0.02551] | dDice vs Row4: +0.0087 [0.00416, 0.01327]
+  jitter_gt_paired__SharedFB(0.70)       | dDice vs SINet: +0.0146 [0.01311, 0.01595] | dDice vs Row4: +0.0026 [0.00124, 0.004]
+  real_pred__NoFB                        | dDice vs SINet: +0.0231 [0.01868, 0.02782] | dDice vs Row4: +0.0112 [0.00693, 0.01607]
+  real_pred__SharedFB(0.70)              | dDice vs SINet: +0.0140 [0.01254, 0.01546] | dDice vs Row4: +0.0021 [0.00068, 0.0035]
+  real_pred_boundary__NoFB               | dDice vs SINet: +0.0224 [0.01753, 0.02697] | dDice vs Row4: +0.0105 [0.00585, 0.01513]
+  real_pred_boundary__SharedFB(0.70)     | dDice vs SINet: +0.0130 [0.0116, 0.01441] | dDice vs Row4: +0.0011 [-0.0003, 0.00249]
+
+[REFERENCE: FULL COD10K-test (N=2,026, keeping 2 official overlap imgs) FOR PUBLISHED TABLE PARITY]
+  1_SINet_V2                             | Dice=0.7341 (+0.0000) | BIoU=0.4759 BF1=0.6916 | Sa=0.8152 mE=0.8871 wF=0.6797 MAE=0.0368
+  2_GT_CCBox_Frozen_m3                   | Dice=0.8312 (+0.0971) | BIoU=0.6251 BF1=0.8206 | Sa=0.8666 mE=0.8986 wF=0.7753 MAE=0.0513
+  3_PredBox_Frozen_m3_NoFB               | Dice=0.7413 (+0.0072) | BIoU=0.5211 BF1=0.6861 | Sa=0.8167 mE=0.8683 wF=0.6868 MAE=0.0462
+  4_PredBox_Frozen_m3_FB(0.70)           | Dice=0.7460 (+0.0119) | BIoU=0.5154 BF1=0.7000 | Sa=0.8228 mE=0.8819 wF=0.6913 MAE=0.0382
+  jitter_gt_no_empty__NoFB               | Dice=0.7516 (+0.0175) | BIoU=0.5333 BF1=0.7113 | Sa=0.8236 mE=0.8855 wF=0.7033 MAE=0.0382
+  jitter_gt_no_empty__SharedFB(0.70)     | Dice=0.7481 (+0.0140) | BIoU=0.5212 BF1=0.7118 | Sa=0.8238 mE=0.8891 wF=0.6960 MAE=0.0351
+  jitter_gt_matched__NoFB                | Dice=0.7588 (+0.0247) | BIoU=0.5477 BF1=0.7217 | Sa=0.8310 mE=0.8927 wF=0.7266 MAE=0.0336
+  jitter_gt_matched__SharedFB(0.70)      | Dice=0.7499 (+0.0158) | BIoU=0.5264 BF1=0.7161 | Sa=0.8263 mE=0.8911 wF=0.7044 MAE=0.0340
+  jitter_gt_paired__NoFB                 | Dice=0.7548 (+0.0207) | BIoU=0.5437 BF1=0.7188 | Sa=0.8295 mE=0.8851 wF=0.7264 MAE=0.0335
+  jitter_gt_paired__SharedFB(0.70)       | Dice=0.7487 (+0.0146) | BIoU=0.5219 BF1=0.7135 | Sa=0.8256 mE=0.8902 wF=0.7031 MAE=0.0341
+  real_pred__NoFB                        | Dice=0.7573 (+0.0232) | BIoU=0.5451 BF1=0.7211 | Sa=0.8297 mE=0.8844 wF=0.7167 MAE=0.0369
+  real_pred__SharedFB(0.70)              | Dice=0.7481 (+0.0140) | BIoU=0.5218 BF1=0.7143 | Sa=0.8246 mE=0.8901 wF=0.6999 MAE=0.0345
+  real_pred_boundary__NoFB               | Dice=0.7565 (+0.0224) | BIoU=0.5449 BF1=0.7223 | Sa=0.8323 mE=0.8798 wF=0.7101 MAE=0.0367
+  real_pred_boundary__SharedFB(0.70)     | Dice=0.7471 (+0.0130) | BIoU=0.5202 BF1=0.7138 | Sa=0.8249 mE=0.8880 wF=0.6953 MAE=0.0351
+
+[COD10K CLEAN SUBGROUP BREAKDOWN BY OBJECT AREA SIZE (Dice / BIoU / Sev)]
+  -- Small(<2%) (N=390) --
+     1_SINet_V2                          : Dice=0.4930 (+0.0000) | BIoU=0.3533 | Sev=0
+     4_PredBox_Frozen_m3_FB(0.70)        : Dice=0.5064 (+0.0135) | BIoU=0.3835 | Sev=0
+     jitter_gt_no_empty__NoFB            : Dice=0.5280 (+0.0350) | BIoU=0.4124 | Sev=22
+     jitter_gt_matched__NoFB             : Dice=0.5444 (+0.0514) | BIoU=0.4308 | Sev=20
+     real_pred__NoFB                     : Dice=0.5470 (+0.0540) | BIoU=0.4354 | Sev=27
+     real_pred__SharedFB(0.70)           : Dice=0.5028 (+0.0099) | BIoU=0.3730 | Sev=0
+  -- Medium(2-15%) (N=1278) --
+     1_SINet_V2                          : Dice=0.7702 (+0.0000) | BIoU=0.5092 | Sev=0
+     4_PredBox_Frozen_m3_FB(0.70)        : Dice=0.7846 (+0.0144) | BIoU=0.5581 | Sev=6
+     jitter_gt_no_empty__NoFB            : Dice=0.7835 (+0.0133) | BIoU=0.5658 | Sev=91
+     jitter_gt_matched__NoFB             : Dice=0.7913 (+0.0211) | BIoU=0.5811 | Sev=80
+     real_pred__NoFB                     : Dice=0.7875 (+0.0173) | BIoU=0.5754 | Sev=109
+     real_pred__SharedFB(0.70)           : Dice=0.7861 (+0.0159) | BIoU=0.5590 | Sev=6
+  -- Large(>=15%) (N=356) --
+     1_SINet_V2                          : Dice=0.8685 (+0.0000) | BIoU=0.4902 | Sev=0
+     4_PredBox_Frozen_m3_FB(0.70)        : Dice=0.8698 (+0.0013) | BIoU=0.5059 | Sev=5
+     jitter_gt_no_empty__NoFB            : Dice=0.8817 (+0.0132) | BIoU=0.5486 | Sev=19
+     jitter_gt_matched__NoFB             : Dice=0.8766 (+0.0081) | BIoU=0.5551 | Sev=18
+     real_pred__NoFB                     : Dice=0.8787 (+0.0102) | BIoU=0.5557 | Sev=20
+     real_pred__SharedFB(0.70)           : Dice=0.8803 (+0.0118) | BIoU=0.5508 | Sev=1
+
+[COD10K CLEAN SUBGROUP BREAKDOWN BY SUPERCLASS (Dice / BIoU)]
+  -- Amphibian (N=124) --
+     1_SINet_V2                          : Dice=0.8010 (+0.0000) | BIoU=0.5007 | Sev=0
+     4_PredBox_Frozen_m3_FB(0.70)        : Dice=0.8126 (+0.0116) | BIoU=0.5461 | Sev=0
+     jitter_gt_no_empty__NoFB            : Dice=0.8293 (+0.0283) | BIoU=0.5862 | Sev=1
+     jitter_gt_matched__NoFB             : Dice=0.8311 (+0.0301) | BIoU=0.5887 | Sev=3
+     real_pred__NoFB                     : Dice=0.8206 (+0.0196) | BIoU=0.5749 | Sev=7
+     real_pred__SharedFB(0.70)           : Dice=0.8171 (+0.0161) | BIoU=0.5613 | Sev=0
+  -- Aquatic (N=473) --
+     1_SINet_V2                          : Dice=0.7493 (+0.0000) | BIoU=0.4799 | Sev=0
+     4_PredBox_Frozen_m3_FB(0.70)        : Dice=0.7582 (+0.0089) | BIoU=0.5094 | Sev=5
+     jitter_gt_no_empty__NoFB            : Dice=0.7540 (+0.0047) | BIoU=0.5206 | Sev=46
+     jitter_gt_matched__NoFB             : Dice=0.7690 (+0.0197) | BIoU=0.5470 | Sev=29
+     real_pred__NoFB                     : Dice=0.7623 (+0.0130) | BIoU=0.5383 | Sev=46
+     real_pred__SharedFB(0.70)           : Dice=0.7630 (+0.0136) | BIoU=0.5295 | Sev=1
+  -- Flying (N=714) --
+     1_SINet_V2                          : Dice=0.7650 (+0.0000) | BIoU=0.5103 | Sev=0
+     4_PredBox_Frozen_m3_FB(0.70)        : Dice=0.7788 (+0.0138) | BIoU=0.5540 | Sev=0
+     jitter_gt_no_empty__NoFB            : Dice=0.7914 (+0.0265) | BIoU=0.5797 | Sev=31
+     jitter_gt_matched__NoFB             : Dice=0.7938 (+0.0288) | BIoU=0.5868 | Sev=36
+     real_pred__NoFB                     : Dice=0.7922 (+0.0272) | BIoU=0.5854 | Sev=41
+     real_pred__SharedFB(0.70)           : Dice=0.7795 (+0.0145) | BIoU=0.5573 | Sev=4
+  -- Other (N=15) --
+     1_SINet_V2                          : Dice=0.6407 (+0.0000) | BIoU=0.4199 | Sev=0
+     4_PredBox_Frozen_m3_FB(0.70)        : Dice=0.6536 (+0.0129) | BIoU=0.4935 | Sev=0
+     jitter_gt_no_empty__NoFB            : Dice=0.6664 (+0.0257) | BIoU=0.4888 | Sev=0
+     jitter_gt_matched__NoFB             : Dice=0.6611 (+0.0204) | BIoU=0.4863 | Sev=0
+     real_pred__NoFB                     : Dice=0.7173 (+0.0766) | BIoU=0.5442 | Sev=0
+     real_pred__SharedFB(0.70)           : Dice=0.6504 (+0.0097) | BIoU=0.4569 | Sev=0
+  -- Terrestrial (N=698) --
+     1_SINet_V2                          : Dice=0.6822 (+0.0000) | BIoU=0.4346 | Sev=0
+     4_PredBox_Frozen_m3_FB(0.70)        : Dice=0.6943 (+0.0121) | BIoU=0.4746 | Sev=6
+     jitter_gt_no_empty__NoFB            : Dice=0.6971 (+0.0149) | BIoU=0.4858 | Sev=54
+     jitter_gt_matched__NoFB             : Dice=0.7051 (+0.0229) | BIoU=0.5018 | Sev=50
+     real_pred__NoFB                     : Dice=0.7075 (+0.0253) | BIoU=0.5028 | Sev=62
+     real_pred__SharedFB(0.70)           : Dice=0.6957 (+0.0135) | BIoU=0.4744 | Sev=2

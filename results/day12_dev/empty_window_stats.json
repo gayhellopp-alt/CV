@@ -1,0 +1,27 @@
+{
+  "minmax_0.5": {
+    "empty_total": 326,
+    "triggered": 317,
+    "fp_pix_ratio_sum": 30.031777958688608
+  },
+  "raw_0.3": {
+    "empty_total": 326,
+    "triggered": 314,
+    "fp_pix_ratio_sum": 35.81088275304231
+  },
+  "raw_0.5": {
+    "empty_total": 326,
+    "triggered": 310,
+    "fp_pix_ratio_sum": 29.777019911221156
+  },
+  "raw_0.7": {
+    "empty_total": 326,
+    "triggered": 300,
+    "fp_pix_ratio_sum": 24.54836610090627
+  },
+  "raw_0.85": {
+    "empty_total": 326,
+    "triggered": 288,
+    "fp_pix_ratio_sum": 19.816249532541416
+  }
+}

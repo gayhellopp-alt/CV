@@ -1,0 +1,39 @@
+================================================================================================
+SAM ViT-B 100-IMAGE EMPIRICAL BENCHMARK (Random Seed=42 from NC4K-meta-dev)
+Sample: 100 imgs (92 single-obj, 8 multi-obj), 111 GT instances
+================================================================================================
+
+[1] REAL HARDWARE THROUGHPUT & PEAK VRAM (RTX 4060 Laptop 8GB)
+  SAM ViT-B Encoder FP32 (20 warmed imgs): median=240.3 ms/img, P95=241.6 ms, Peak VRAM=2875.6 MB | est 2,500 imgs = 10.0 min
+  SAM ViT-B Encoder FP16 (20 warmed imgs): median=145.7 ms/img, P95=147.8 ms, Peak VRAM=1862.4 MB | est 2,500 imgs = 6.1 min
+  SAM ViT-B Encoder FP32 (all 100 imgs):   median=239.3 ms/img, P95=241.1 ms
+  SAM Mask Decoder Train (bs_8, 4,058,340 params, FP16): 133.38 ms/step | Peak VRAM=1654.9 MB | est compute/epoch(2500 imgs)=41.7s
+  SAM Mask Decoder Train (bs_16, 4,058,340 params, FP16): 259.20 ms/step | Peak VRAM=2761.6 MB | est compute/epoch(2500 imgs)=40.5s
+
+[2] REAL SINet-V2 MULTI-COMPONENT PROMPT ERROR ANATOMY (100 imgs, max 8 boxes/img)
+  Total GT instances: 111 | Total Pred Boxes: 178 | Empty-pred imgs: 0
+  True empty-background boxes (0 GT pixels): 33 (18.5% of boxes)
+  Low-coverage boxes WITH real GT pixels:    36 (20.2% of boxes — DO NOT label as zero!)
+  Partial/truncated boxes (5%-50% GT cov):   11 (6.2% of boxes)
+  Merged multi-obj boxes (>=2 GTs >=20%):    8
+  Missed GT instances (<10% inside any box): 4/111 (3.6%)
+
+[3] THREE-COLUMN (+ VARIANTS) SEGMENTATION & BOUNDARY BENCHMARK (N=100)
+  Method                     |    Dice (  dDice) |     IoU | BIoU(2%) (  dBIoU) | BF1(1%) | Imp/Deg vs SINet
+  --------------------------------------------------------------------------------------------
+  sinet_upstream             |  0.7890 (+0.0000) |  0.6939 |   0.4875 (+0.0000) |  0.7103 | + 0 / - 0
+  oracle_1pct_band           |  0.8809 (+0.0919) |     --- |      --- (    ---) |     --- | (GT narrow-band ceiling)
+  gt_box_sam_m1              |  0.8268 (+0.0378) |  0.7433 |   0.5468 (+0.0593) |  0.7639 | +60 / -40
+  gt_box_sam_m3              |  0.8468 (+0.0578) |  0.7611 |   0.5672 (+0.0796) |  0.7686 | +62 / -38
+  pred_box_sam_m1            |  0.7670 (-0.0220) |  0.6714 |   0.4778 (-0.0097) |  0.6722 | +35 / -64
+  pred_box_sam_m3            |  0.7927 (+0.0037) |  0.7040 |   0.5119 (+0.0243) |  0.7058 | +54 / -45
+  pred_box_pts_sam_m1        |  0.7657 (-0.0234) |  0.6646 |   0.4564 (-0.0311) |  0.6585 | +34 / -64
+
+[4] STRATIFIED BY FIRST-ROUND SINet QUALITY (Good Dice>=0.5: n=90, Hard Dice<0.5: n=10)
+  Good (Dice>=0.5)   | Dice: SINet=0.8521, GT-SAM=0.8306, PredBox-m1=0.8175, PredBox-m3=0.8502, Box+Pts=0.8196 | BIoU: SINet=0.5261, GT-SAM=0.5339, PredBox-m1=0.5073
+  Hard (Dice<0.5)    | Dice: SINet=0.2212, GT-SAM=0.7932, PredBox-m1=0.3125, PredBox-m3=0.2752, Box+Pts=0.2799 | BIoU: SINet=0.1406, GT-SAM=0.6632, PredBox-m1=0.2126
+
+[5] FALLBACK GUARD AUDIT ON PredBox-SAM (m3): Revert to SINet if IoU(SAM, SINet) < tau
+  tau=0.3 | Dice=0.8014 (+0.0124) | BIoU=0.5181 (+0.0306) | BF1=0.7105 (+0.0002) | Reverted= 2 (Deg blocked= 2, Imp blocked= 0, Tie= 0)
+  tau=0.5 | Dice=0.7973 (+0.0083) | BIoU=0.5140 (+0.0265) | BF1=0.7114 (+0.0012) | Reverted= 8 (Deg blocked= 4, Imp blocked= 3, Tie= 1)
+  tau=0.7 | Dice=0.7938 (+0.0048) | BIoU=0.5090 (+0.0215) | BF1=0.7113 (+0.0011) | Reverted=24 (Deg blocked=12, Imp blocked=11, Tie= 1)

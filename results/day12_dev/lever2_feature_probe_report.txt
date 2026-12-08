@@ -1,0 +1,23 @@
+==================================================================================================
+LEVER 2 FEASIBILITY PROBE: 5-FOLD IMAGE-LEVEL CV (N=600, PosImgs=14, PosWins=19)
+==================================================================================================
+  0_Heuristic_MaskedResPeakMax     | WinAUC: 0.6035 | Top1Hit:  21.4% | Rec01:   3 (  6.5%) | NewFP/img: 0.745 | dDice: -0.0239 | @r=0.2: rec01=0, FP=0.203, dD=-0.0035
+  1_Stats_Only (10d)               | WinAUC: 0.6078 | Top1Hit:  35.7% | Rec01:   5 ( 10.9%) | NewFP/img: 1.477 | dDice: -0.0559 | @r=0.2: rec01=2, FP=0.388, dD=-0.0132
+  2_Deep_x4 (64d)                  | WinAUC: 0.5102 | Top1Hit:  14.3% | Rec01:   2 (  4.3%) | NewFP/img: 1.062 | dDice: -0.0433 | @r=0.2: rec01=1, FP=0.227, dD=-0.0079
+  3_Mid_x3 (64d)                   | WinAUC: 0.6475 | Top1Hit:  14.3% | Rec01:   2 (  4.3%) | NewFP/img: 0.935 | dDice: -0.0391 | @r=0.2: rec01=2, FP=0.225, dD=-0.0072
+  4_Shallow_x2 (64d)               | WinAUC: 0.5986 | Top1Hit:   7.1% | Rec01:   1 (  2.2%) | NewFP/img: 0.993 | dDice: -0.0425 | @r=0.2: rec01=0, FP=0.167, dD=-0.0093
+  5_MultiScale_x234 (192d)         | WinAUC: 0.6240 | Top1Hit:  14.3% | Rec01:   2 (  4.3%) | NewFP/img: 1.007 | dDice: -0.0456 | @r=0.2: rec01=0, FP=0.200, dD=-0.0105
+  6_MultiScale_Suppressed (192d)   | WinAUC: 0.6142 | Top1Hit:   7.1% | Rec01:   1 (  2.2%) | NewFP/img: 1.008 | dDice: -0.0413 | @r=0.2: rec01=1, FP=0.265, dD=-0.0121
+  7_MultiScale_Sup+Stats (202d)    | WinAUC: 0.5978 | Top1Hit:   7.1% | Rec01:   1 (  2.2%) | NewFP/img: 1.010 | dDice: -0.0415 | @r=0.2: rec01=1, FP=0.260, dD=-0.0097
+  8_All_Unmasked+Sup+Stats (394d)  | WinAUC: 0.6053 | Top1Hit:   7.1% | Rec01:   1 (  2.2%) | NewFP/img: 1.030 | dDice: -0.0465 | @r=0.2: rec01=1, FP=0.233, dD=-0.0111
+
+[WITHIN-IMAGE WINDOW DISCRIMINATION ON RECOVERABLE IMAGES ONLY]
+  0_Heuristic_MaskedResPeakMax     | Mean Within-Image AUC: 0.5542 (n=14 imgs)
+  1_Stats_Only (10d)               | Mean Within-Image AUC: 0.7054
+  2_Deep_x4 (64d)                  | Mean Within-Image AUC: 0.4592
+  3_Mid_x3 (64d)                   | Mean Within-Image AUC: 0.5179
+  4_Shallow_x2 (64d)               | Mean Within-Image AUC: 0.5281
+  5_MultiScale_x234 (192d)         | Mean Within-Image AUC: 0.5536
+  6_MultiScale_Suppressed (192d)   | Mean Within-Image AUC: 0.5140
+  7_MultiScale_Sup+Stats (202d)    | Mean Within-Image AUC: 0.5064
+  8_All_Unmasked+Sup+Stats (394d)  | Mean Within-Image AUC: 0.5153
