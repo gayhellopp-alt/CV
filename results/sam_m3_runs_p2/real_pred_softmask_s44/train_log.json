@@ -1,0 +1,267 @@
+{
+  "mode": "real_pred_softmask",
+  "use_soft_mask": true,
+  "soft_mask_scale": 10.0,
+  "train_mask_downscaling": true,
+  "trainable_params": 4063024,
+  "epochs": 15,
+  "batch_size": 8,
+  "total_steps": 3945,
+  "lr": 5e-05,
+  "seed": 44,
+  "best_epoch": 7,
+  "best_cal_dice": 0.84501,
+  "total_elapsed_sec": 1272.9,
+  "history": [
+    {
+      "epoch": 0,
+      "cal_dice": 0.8320176911653278,
+      "cal_biou": 0.5425308005202875,
+      "cal_sev": 6,
+      "cal_emp_zero_rate": 0.0,
+      "cal_emp_zero": 0,
+      "cal_emp_tot": 125,
+      "n_cal": 400
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.23588,
+      "cal_dice": 0.8324,
+      "cal_biou": 0.53937,
+      "cal_sev": 8,
+      "cal_emp_zero_rate": 0.232,
+      "epoch_sec": 87.0,
+      "peak_vram_mb": 1375.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 5e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.21163,
+      "cal_dice": 0.841,
+      "cal_biou": 0.55691,
+      "cal_sev": 6,
+      "cal_emp_zero_rate": 0.184,
+      "epoch_sec": 85.9,
+      "peak_vram_mb": 1375.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 4.91e-05
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.19884,
+      "cal_dice": 0.83541,
+      "cal_biou": 0.54822,
+      "cal_sev": 15,
+      "cal_emp_zero_rate": 0.688,
+      "epoch_sec": 84.2,
+      "peak_vram_mb": 1375.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 4.71e-05
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.18852,
+      "cal_dice": 0.84295,
+      "cal_biou": 0.56308,
+      "cal_sev": 7,
+      "cal_emp_zero_rate": 0.536,
+      "epoch_sec": 83.9,
+      "peak_vram_mb": 1375.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 4.42e-05
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.1794,
+      "cal_dice": 0.8371,
+      "cal_biou": 0.55681,
+      "cal_sev": 12,
+      "cal_emp_zero_rate": 0.624,
+      "epoch_sec": 83.3,
+      "peak_vram_mb": 1375.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 4.03e-05
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.17236,
+      "cal_dice": 0.83939,
+      "cal_biou": 0.5639,
+      "cal_sev": 16,
+      "cal_emp_zero_rate": 0.608,
+      "epoch_sec": 85.7,
+      "peak_vram_mb": 1375.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 3.58e-05
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.16367,
+      "cal_dice": 0.84501,
+      "cal_biou": 0.57042,
+      "cal_sev": 10,
+      "cal_emp_zero_rate": 0.72,
+      "epoch_sec": 85.2,
+      "peak_vram_mb": 1375.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 3.08e-05
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.15558,
+      "cal_dice": 0.84248,
+      "cal_biou": 0.5712,
+      "cal_sev": 9,
+      "cal_emp_zero_rate": 0.704,
+      "epoch_sec": 83.9,
+      "peak_vram_mb": 1375.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 2.56e-05
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.14726,
+      "cal_dice": 0.83985,
+      "cal_biou": 0.56635,
+      "cal_sev": 9,
+      "cal_emp_zero_rate": 0.728,
+      "epoch_sec": 81.9,
+      "peak_vram_mb": 1375.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 2.04e-05
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.1411,
+      "cal_dice": 0.84074,
+      "cal_biou": 0.56707,
+      "cal_sev": 15,
+      "cal_emp_zero_rate": 0.768,
+      "epoch_sec": 88.8,
+      "peak_vram_mb": 1375.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 1.55e-05
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.13453,
+      "cal_dice": 0.84297,
+      "cal_biou": 0.5705,
+      "cal_sev": 13,
+      "cal_emp_zero_rate": 0.784,
+      "epoch_sec": 84.9,
+      "peak_vram_mb": 1375.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 1.12e-05
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.12944,
+      "cal_dice": 0.83978,
+      "cal_biou": 0.56884,
+      "cal_sev": 14,
+      "cal_emp_zero_rate": 0.8,
+      "epoch_sec": 83.2,
+      "peak_vram_mb": 1375.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 7.5e-06
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.12651,
+      "cal_dice": 0.84182,
+      "cal_biou": 0.57077,
+      "cal_sev": 13,
+      "cal_emp_zero_rate": 0.792,
+      "epoch_sec": 82.7,
+      "peak_vram_mb": 1375.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 4.8e-06
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.12346,
+      "cal_dice": 0.84141,
+      "cal_biou": 0.57128,
+      "cal_sev": 15,
+      "cal_emp_zero_rate": 0.784,
+      "epoch_sec": 86.6,
+      "peak_vram_mb": 1375.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 3.1e-06
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.12217,
+      "cal_dice": 0.84097,
+      "cal_biou": 0.56987,
+      "cal_sev": 14,
+      "cal_emp_zero_rate": 0.8,
+      "epoch_sec": 85.7,
+      "peak_vram_mb": 1375.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 2.5e-06
+    }
+  ]
+}

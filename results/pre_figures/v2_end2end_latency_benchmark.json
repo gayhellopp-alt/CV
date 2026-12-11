@@ -1,0 +1,95 @@
+{
+  "v1_box_only_img070": {
+    "mode": "V1_BoxOnly_ImgFixed0.70",
+    "use_soft_mask": false,
+    "policy": "ImgFixed(0.70)",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "n_warmup": 10,
+    "n_measure": 100,
+    "mean_boxes_per_img": 1.37,
+    "peak_vram_mb": 2884.8,
+    "sinet_v2_plus_boxes": {
+      "mean_ms": 78.81,
+      "median_ms": 81.32,
+      "p95_ms": 122.1
+    },
+    "sam_vit_b_image_encoder": {
+      "mean_ms": 264.05,
+      "median_ms": 262.28,
+      "p95_ms": 289.74
+    },
+    "sam_decoder_plus_fallback": {
+      "mean_ms": 26.92,
+      "median_ms": 26.61,
+      "p95_ms": 41.73
+    },
+    "full_end_to_end": {
+      "mean_ms": 369.78,
+      "median_ms": 373.04,
+      "p95_ms": 427.19
+    },
+    "fps_end_to_end_median": 2.68
+  },
+  "v2_softmask_expgate": {
+    "mode": "V2_MixedSM_ImgExpGate",
+    "use_soft_mask": true,
+    "policy": "ImgExpGate(b=0.35,e=0.70,r=1.50)",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "n_warmup": 10,
+    "n_measure": 100,
+    "mean_boxes_per_img": 1.37,
+    "peak_vram_mb": 2884.8,
+    "sinet_v2_plus_boxes": {
+      "mean_ms": 84.97,
+      "median_ms": 82.43,
+      "p95_ms": 111.54
+    },
+    "sam_vit_b_image_encoder": {
+      "mean_ms": 264.21,
+      "median_ms": 261.89,
+      "p95_ms": 275.12
+    },
+    "sam_decoder_plus_fallback": {
+      "mean_ms": 36.15,
+      "median_ms": 35.03,
+      "p95_ms": 54.48
+    },
+    "full_end_to_end": {
+      "mean_ms": 385.32,
+      "median_ms": 379.32,
+      "p95_ms": 430.26
+    },
+    "fps_end_to_end_median": 2.64
+  },
+  "v2_softmask_p0_box": {
+    "mode": "V2_MixedSM_P0_AncBoxArea_QE",
+    "use_soft_mask": true,
+    "policy": "BoxAreaBin(0.30/0.70/0.70,qe=0.15)",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "n_warmup": 10,
+    "n_measure": 100,
+    "mean_boxes_per_img": 1.37,
+    "peak_vram_mb": 2884.8,
+    "sinet_v2_plus_boxes": {
+      "mean_ms": 89.28,
+      "median_ms": 84.85,
+      "p95_ms": 125.63
+    },
+    "sam_vit_b_image_encoder": {
+      "mean_ms": 267.26,
+      "median_ms": 264.82,
+      "p95_ms": 291.32
+    },
+    "sam_decoder_plus_fallback": {
+      "mean_ms": 37.89,
+      "median_ms": 36.27,
+      "p95_ms": 55.02
+    },
+    "full_end_to_end": {
+      "mean_ms": 394.43,
+      "median_ms": 390.44,
+      "p95_ms": 441.61
+    },
+    "fps_end_to_end_median": 2.56
+  }
+}

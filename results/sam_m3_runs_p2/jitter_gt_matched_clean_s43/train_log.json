@@ -1,0 +1,267 @@
+{
+  "mode": "jitter_gt_matched_clean",
+  "use_soft_mask": false,
+  "soft_mask_scale": 10.0,
+  "train_mask_downscaling": false,
+  "trainable_params": 4058340,
+  "epochs": 15,
+  "batch_size": 8,
+  "total_steps": 3945,
+  "lr": 5e-05,
+  "seed": 43,
+  "best_epoch": 12,
+  "best_cal_dice": 0.82798,
+  "total_elapsed_sec": 1074.2,
+  "history": [
+    {
+      "epoch": 0,
+      "cal_dice": 0.805572727129121,
+      "cal_biou": 0.5039856471041009,
+      "cal_sev": 42,
+      "cal_emp_zero_rate": 0.0,
+      "cal_emp_zero": 0,
+      "cal_emp_tot": 125,
+      "n_cal": 400
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.22968,
+      "cal_dice": 0.82076,
+      "cal_biou": 0.53294,
+      "cal_sev": 30,
+      "cal_emp_zero_rate": 0.224,
+      "epoch_sec": 70.9,
+      "peak_vram_mb": 1427.3,
+      "boxes_used": 2868,
+      "boxes_skipped": 170,
+      "src_counts": {
+        "jitter_clean": 2100
+      },
+      "lr": 5e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.19185,
+      "cal_dice": 0.82077,
+      "cal_biou": 0.52975,
+      "cal_sev": 28,
+      "cal_emp_zero_rate": 0.208,
+      "epoch_sec": 68.8,
+      "peak_vram_mb": 1427.3,
+      "boxes_used": 2868,
+      "boxes_skipped": 170,
+      "src_counts": {
+        "jitter_clean": 2100
+      },
+      "lr": 4.91e-05
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.17396,
+      "cal_dice": 0.82751,
+      "cal_biou": 0.54131,
+      "cal_sev": 24,
+      "cal_emp_zero_rate": 0.288,
+      "epoch_sec": 73.7,
+      "peak_vram_mb": 1427.3,
+      "boxes_used": 2868,
+      "boxes_skipped": 170,
+      "src_counts": {
+        "jitter_clean": 2100
+      },
+      "lr": 4.71e-05
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.16298,
+      "cal_dice": 0.82783,
+      "cal_biou": 0.5403,
+      "cal_sev": 25,
+      "cal_emp_zero_rate": 0.352,
+      "epoch_sec": 73.5,
+      "peak_vram_mb": 1427.3,
+      "boxes_used": 2868,
+      "boxes_skipped": 170,
+      "src_counts": {
+        "jitter_clean": 2100
+      },
+      "lr": 4.42e-05
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.15849,
+      "cal_dice": 0.82494,
+      "cal_biou": 0.54013,
+      "cal_sev": 29,
+      "cal_emp_zero_rate": 0.256,
+      "epoch_sec": 70.9,
+      "peak_vram_mb": 1427.3,
+      "boxes_used": 2868,
+      "boxes_skipped": 170,
+      "src_counts": {
+        "jitter_clean": 2100
+      },
+      "lr": 4.03e-05
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.15295,
+      "cal_dice": 0.82477,
+      "cal_biou": 0.53847,
+      "cal_sev": 33,
+      "cal_emp_zero_rate": 0.376,
+      "epoch_sec": 70.1,
+      "peak_vram_mb": 1427.3,
+      "boxes_used": 2868,
+      "boxes_skipped": 170,
+      "src_counts": {
+        "jitter_clean": 2100
+      },
+      "lr": 3.58e-05
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.14439,
+      "cal_dice": 0.82749,
+      "cal_biou": 0.54691,
+      "cal_sev": 27,
+      "cal_emp_zero_rate": 0.32,
+      "epoch_sec": 69.0,
+      "peak_vram_mb": 1427.3,
+      "boxes_used": 2868,
+      "boxes_skipped": 170,
+      "src_counts": {
+        "jitter_clean": 2100
+      },
+      "lr": 3.08e-05
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.13627,
+      "cal_dice": 0.82741,
+      "cal_biou": 0.54761,
+      "cal_sev": 27,
+      "cal_emp_zero_rate": 0.392,
+      "epoch_sec": 74.5,
+      "peak_vram_mb": 1427.3,
+      "boxes_used": 2868,
+      "boxes_skipped": 170,
+      "src_counts": {
+        "jitter_clean": 2100
+      },
+      "lr": 2.56e-05
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.12908,
+      "cal_dice": 0.82538,
+      "cal_biou": 0.54453,
+      "cal_sev": 26,
+      "cal_emp_zero_rate": 0.424,
+      "epoch_sec": 72.7,
+      "peak_vram_mb": 1427.3,
+      "boxes_used": 2868,
+      "boxes_skipped": 170,
+      "src_counts": {
+        "jitter_clean": 2100
+      },
+      "lr": 2.04e-05
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.12325,
+      "cal_dice": 0.82776,
+      "cal_biou": 0.54727,
+      "cal_sev": 24,
+      "cal_emp_zero_rate": 0.48,
+      "epoch_sec": 71.9,
+      "peak_vram_mb": 1427.3,
+      "boxes_used": 2868,
+      "boxes_skipped": 170,
+      "src_counts": {
+        "jitter_clean": 2100
+      },
+      "lr": 1.55e-05
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.11827,
+      "cal_dice": 0.82797,
+      "cal_biou": 0.54931,
+      "cal_sev": 26,
+      "cal_emp_zero_rate": 0.496,
+      "epoch_sec": 70.3,
+      "peak_vram_mb": 1427.3,
+      "boxes_used": 2868,
+      "boxes_skipped": 170,
+      "src_counts": {
+        "jitter_clean": 2100
+      },
+      "lr": 1.12e-05
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.11453,
+      "cal_dice": 0.82798,
+      "cal_biou": 0.54699,
+      "cal_sev": 22,
+      "cal_emp_zero_rate": 0.528,
+      "epoch_sec": 69.3,
+      "peak_vram_mb": 1427.3,
+      "boxes_used": 2868,
+      "boxes_skipped": 170,
+      "src_counts": {
+        "jitter_clean": 2100
+      },
+      "lr": 7.5e-06
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.11139,
+      "cal_dice": 0.82689,
+      "cal_biou": 0.54769,
+      "cal_sev": 26,
+      "cal_emp_zero_rate": 0.52,
+      "epoch_sec": 73.8,
+      "peak_vram_mb": 1427.3,
+      "boxes_used": 2868,
+      "boxes_skipped": 170,
+      "src_counts": {
+        "jitter_clean": 2100
+      },
+      "lr": 4.8e-06
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.10987,
+      "cal_dice": 0.82677,
+      "cal_biou": 0.54844,
+      "cal_sev": 27,
+      "cal_emp_zero_rate": 0.504,
+      "epoch_sec": 72.7,
+      "peak_vram_mb": 1427.3,
+      "boxes_used": 2868,
+      "boxes_skipped": 170,
+      "src_counts": {
+        "jitter_clean": 2100
+      },
+      "lr": 3.1e-06
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.10814,
+      "cal_dice": 0.82675,
+      "cal_biou": 0.5481,
+      "cal_sev": 26,
+      "cal_emp_zero_rate": 0.544,
+      "epoch_sec": 71.8,
+      "peak_vram_mb": 1427.3,
+      "boxes_used": 2868,
+      "boxes_skipped": 170,
+      "src_counts": {
+        "jitter_clean": 2100
+      },
+      "lr": 2.5e-06
+    }
+  ]
+}

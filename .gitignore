@@ -12,9 +12,18 @@ Thumbs.db
 # Large datasets & archives (re-download via scripts/download_assets.py)
 data/NC4K/
 data/COD10K/
+data/CAMO/
+data/CHAMELEON/
+data/R2C7K/
 data/*.zip
+*.tar.gz
 # Contains machine-specific absolute paths; deterministically regenerated with seed=20261203
 data/nc4k_splits.json
+
+# Archived RefCOD pilot branch (kept strictly local; main repo is SINet-V2 -> SAM only)
+refcod_carp/
+RefCOD_*.md
+分支/
 
 # Pretrained weights & third-party cloned repos
 checkpoints/
@@ -23,9 +32,10 @@ third_party/
 # Cached SAM embeddings & intermediate SINet masks (~10 GB)
 cache/
 
-# Model checkpoints & large scratch/exploratory artifacts
+# Model checkpoints, large binary arrays & scratch/exploratory artifacts
 *.pth
 *.pt
+*.npz
 overnight_run.log
 results/smoke_test/
 results/sam3_homework/

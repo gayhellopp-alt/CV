@@ -1,6 +1,22 @@
 # 真实自动提示误差下的伪装目标分割：SAM 解码器微调与一致性回退
 
-> **Camouflaged Object Segmentation Under Real Automatic Prompt Errors: SAM Mask Decoder Fine-Tuning with Empty-Box Supervision and Consistency Fallback**
+> **Camouflaged Object Segmentation Under Real Automatic Prompt Errors: Joint Soft-Mask Prompted SAM Fine-Tuning and Adaptive Consistency Fallback**
+
+> **🔥 V2 全面升级完成（P0 + P1 + P2，2026-12-11）**：已完成 **逐框面积自适应与空框放行门控回退（P0）**、**`Box + SINet Soft Mask` 联合提示微调 + 混合提示分布 + 膨胀门控回退（P1）**，以及 **COD 四大公认基准（`NC4K-test 1,021`、`COD10K-Clean 2,024`、`CAMO 250`、`CHAMELEON 76`）全量 5 组 × 3 随机种子一次性锁参盲测与显著性检验（P2）**：
+> - **`NC4K-meta-test (1,021)`**：`Mixed-SM + ImgExpGate` 达 **`Dice 0.8181 ± 0.0007 (+2.23%)`、`BIoU 0.5566 (+5.90%)`、`mE 0.9048`、`MAE 0.0420`、`Sev 1.14%`**（相对旧 Row 4 Dice `+1.90%, p=2.56e-41`、BIoU `+4.15%, p=7.08e-45`）；严苛安全挡 `P0_AncImgArea` 将 `Sev` 压至 **`0.29% (3/1,021)`**，`P0_AncBoxArea_QE` 实现 **`ΔFP = -389.0`**。
+> - **`COD10K-Clean (2,024)` 零样本跨域**：`Mixed-SM + ImgExpGate` 达 **`Dice 0.7702 ± 0.0006 (+3.62%)`、`BIoU 0.5597 (+8.39%)`、`wF 0.7333 (+5.36%)`、`MAE 0.0313 (-15%)`、`netTP +310.7`、`ΔFP -735.3`**（`NoFB` 达 **`0.7713 (+3.73%, p=3.83e-149)` / `BIoU 0.5614 (+8.55%, p=1.33e-227)`**），小目标 `<2%` 暴涨 **`+5.07%` Dice / `+7.54%` BIoU**，5 大生物超类 100% 单调正增益。
+> - **`CAMO (250)` & `CHAMELEON (76)` 零样本跨域**：`Mixed-SM + ImgExpGate` 分别达 **`0.7983 (+1.16%) / BIoU 0.4611 (+4.10%)`** 与 **`0.8665 (+1.15%) / BIoU 0.5891 (+3.97%)`**，在 `CHAMELEON` 上更是全场唯一在 `NoFB` 下就超越 `SINet-V2` 的模型。
+> - **Case 3（树枝变色龙 `ID=4212`）根因治愈**：从 Box-Only `NoFB` 吞树枝崩盘（`0.6005 / BIoU 0.3576`）跃升为 SoftMask `NoFB` 直接精修至 **`0.9697 / BIoU 0.8503`（比 SINet 再涨 `+5.91%` BIoU）**。
+> - **P3 本地交互式演示 & 延迟实测**：V2 相对 V1 同场真实 `batch=1` 端到端仅增 **`+6.28 ms (+1.7%)`**、峰值显存零增加（`2,884.8 MB`）；双击 `launch_demo.bat` 或运行 `python app_gradio_demo.py` 即可在 `http://127.0.0.1:7860` 现场体验。
+> - **👉 小组队友做 Pre PPT 必读入口**：**[TEAMMATE_PPT_STORYLINE_GUIDE.md](TEAMMATE_PPT_STORYLINE_GUIDE.md)**（10 分钟读懂完整科研叙事主线、全部锁盲测数据、14 页逐页 PPT 大纲与现成配图路径、4 人分工及 8 题答辩 Q&A 弹药库）。
+> - **完整 4 基准 3-seed 总表**：[FINAL_EXPERIMENT_SUMMARY.md](FINAL_EXPERIMENT_SUMMARY.md) ｜ **全阶段进度与更新日志**：[PROJECT_PROGRESS_AND_CHANGELOG.md](PROJECT_PROGRESS_AND_CHANGELOG.md) ｜ **5 张 300 DPI 答辩主图**：`results/pre_figures/`。
+
+![Case Progression: Box-Only vs SoftMask](results/pre_figures/fig1_case_progression_6col.png)
+![Pareto Frontier Across 4 COD Benchmarks](results/pre_figures/fig2a_pareto_dice_4bench.png)
+
+---
+
+### V1 基线背景说明
 
 本项目围绕**伪装目标分割（Camouflaged Object Segmentation, COD/COS）**中的实际部署痛点展开：当上游专用定位网络（冻结 `SINet-V2`）自动输出多连通域边界框并级联通用分割大模型（`SAM ViT-B`, `multimask_output=True`）时，上游不可避免地产生大量**纯背景误检空框**（占全部预测框 `17%–23%`）与**框几何畸变**。直接级联冻结 SAM 会因“框内必有前景”先验而疯狂脑补假阳性块，导致整体 `Dice` 反而低于上游 `SINet-V2`。
 
@@ -217,6 +233,16 @@ python -u scripts/eval_cod10k.py --tau_fixed 0.70
 
 # Step 6: 真实 batch=1 端到端测速与 5 组可视化案例生成
 python -u scripts/benchmark_latency_and_visuals.py
+
+# Step 7 (V2 P0+P1+P2): 解压缓存 CAMO/CHAMELEON、全量 5 组多种子训练、四大基准锁参盲测与答辩配图
+python -u scripts/eval_adaptive_fallback.py
+python -u scripts/train_sam_decoder_p1.py --mode real_pred_softmask --epochs 15 --batch_size 8 --lr 5e-5 --soft_mask_scale 10.0 --seed 42
+python -u scripts/train_sam_decoder_p1.py --mode mixed_pred_jitter_softmask --epochs 15 --batch_size 8 --lr 5e-5 --soft_mask_scale 10.0 --seed 42
+python -u scripts/eval_p1_meta_dev.py
+python -u scripts/prepare_camo_chameleon_cache.py
+python -u scripts/run_p2_multiseed_train.py
+python -u scripts/eval_p2_locked_blind_all.py
+python -u scripts/make_pre_figures.py
 ```
 
 ---
@@ -257,27 +283,20 @@ python -u scripts/benchmark_latency_and_visuals.py
 
 基于本阶段实验直接暴露的瓶颈与未决问题，后续可按投入与目标分三层推进：
 
-### 8.1 短期高性价比深化（低成本补齐关键闭环）
-1. **框级（Per-Box）与面积自适应回退阈值 $\tau(A)$**：
-   * *动机*：现有整图固定 `τ=0.70` 导致 `COD10K` 小目标 `Dice` 从 `0.5470` 跌回 `0.5028`，且像 `Case 2 (ID=3986)` 中单张图的大幅精修会被整图一刀切回退。
-   * *方向*：改为逐框局部一致性判断 + 按框/掩码面积分段校准 $\tau(A)$（小目标放宽阈值，大目标保持 `0.70`），并在 `train_fit` 内部单独采集合成空框尺寸池以彻底隔离 `train_cal`。
-2. **补齐 COD 四大完整基准与多种子统计检验**：
-   * *方向*：在官方 `TestDataset` 中已有的 **`CAMO`（250 张）** 与 **`CHAMELEON`（76 张）** 上跑零样本评测；对核心组（`jitter_gt_no_empty`、`jitter_gt_matched`、`real_pred`）补跑 `seed=43, 44`，保存逐图预测差值以完成微调组间的直接配对显著性检验。
-3. **混合提示分布训练（`Mixed: real_pred + jitter_gt_matched`）**：
-   * *方向*：联合真实框畸变与合成几何多样性，验证能否同时兼顾 `NC4K` 域内/多目标锐度与 `COD10K` 跨域稳健性。
+### 8.1 短期高性价比深化（✅ 已于 V2 P0+P1+P2 全部完成闭环）
+1. **✅ 框级（Per-Box）与面积自适应回退阈值 $\tau(A)$ + 空框放行门控（P0）**：已于 `src/adaptive_fallback.py` 与 `scripts/eval_adaptive_fallback.py` 完成严格 `train_cal` 5-fold CV 校准与盲测验证，在 `COD10K` 上将 Box-Only 小目标拉升 `+3.18%`、`ΔFP` 压至 `-1,085.3`。
+2. **✅ 补齐 COD 四大完整基准与全量 5 组 3-Seed 配对统计检验（P2）**：已完成 `CAMO (250)` + `CHAMELEON (76)` + `NC4K-test (1,021)` + `COD10K-test (2,024/2,026)` 全量 5 组 3-seed（`42/43/44`）锁参盲测与逐图 `.npz` 归档，并严格隔离 `train_fit`-only 干净抖动空框池（`jitter_gt_matched_clean`）。
+3. **✅ 混合提示分布训练（`Mixed: real_pred + jitter_gt`）与 `Box + SINet Soft Mask` 联合提示精修（P1）**：已在 `scripts/train_sam_decoder_p1.py` 完成 2×2+ 因子验证，根治 Case 3 吞树枝并提出膨胀门控回退 `ImgExpGate`，在四大基准上全面刷新最优表现。
 
-### 8.2 中期算法与效率突破（面向毕设 / 论文延伸）
-4. **`Box + SINet Soft Mask` 联合提示精修**：
-   * *动机*：像 `Case 3 (ID=4212)` 中，仅输入外接框丢失了上游 `SINet-V2` 内部清晰的变色龙形状先验，导致 SAM 吞入树枝。
-   * *方向*：利用 SAM `PromptEncoder` 原生支持的 `mask_input`（256×256），将上游低分辨率概率图与自动框联合输入解码器，从源头减少框内背景粘连退化。
-5. **轻量图像编码器替换（实时化部署）**：
+### 8.2 后续可选延伸方向（P3）
+4. **轻量图像编码器替换（实时化部署）**：
    * *动机*：全链路 `88.8%` 耗时（`240.8 ms`）集中在冻结的 `SAM ViT-B` 编码器。
-   * *方向*：替换为 `MobileSAM (TinyViT-5M)` 或 `EdgeSAM` 图像编码器并保持同套空框负监督微调，预期可将全链路速度由 `3.69 FPS` 推升至 `20–30 FPS`，绘制“边界质量 vs 推理帧率”帕累托前沿。
-6. **跨上游检测器通用性验证（Detector-Agnostic）**：
-   * *方向*：将冻结上游替换为 Transformer 架构 COD 模型（如 `HitNet` / `ZoomNet` / `FEDER`），验证空框负监督微调解码器是否具备上游无关的即插即用能力。
+   * *方向*：替换为 `MobileSAM (TinyViT-5M)` 或 `EdgeSAM` 图像编码器并保持同套联合软掩码微调，预期可将全链路速度由 `3.69 FPS` 推升至 `20–30 FPS`。
+5. **跨上游检测器通用性验证（Detector-Agnostic）**：
+   * *方向*：将冻结上游替换为 `DGNet` / `HitNet` / `ZoomNet` 等不同架构 COD 检测器，验证联合软掩码微调解码器的跨上游即插即用能力。
 
-### 8.3 交互演示与应用落地
-7. **本地交互式 Demo（Gradio）**：封装单图实时推理界面，支持上传任意伪装图像并同步可视化 `SINet-V2 粗框`、`空框抑制状态`、`一致性 IoU 与回退触发`、`最终精修掩码` 与实测毫秒耗时。
+### 8.3 交互演示与应用落地（✅ 已于 P3 完成）
+6. **✅ 本地交互式 Demo（Gradio）**：已交付 `app_gradio_demo.py` 与一键启动器 `launch_demo.bat`（内含 5 解码器 × 5 回退策略热切换、6 个内置演示案例、逐框诊断表、前景抠图与毫秒级延迟遥测），并完成 V2 真实 `batch=1` 测速脚本 `scripts/benchmark_v2_softmask_latency.py`。
 
 ---
 

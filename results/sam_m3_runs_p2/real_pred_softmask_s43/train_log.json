@@ -1,0 +1,267 @@
+{
+  "mode": "real_pred_softmask",
+  "use_soft_mask": true,
+  "soft_mask_scale": 10.0,
+  "train_mask_downscaling": true,
+  "trainable_params": 4063024,
+  "epochs": 15,
+  "batch_size": 8,
+  "total_steps": 3945,
+  "lr": 5e-05,
+  "seed": 43,
+  "best_epoch": 7,
+  "best_cal_dice": 0.84037,
+  "total_elapsed_sec": 1429.7,
+  "history": [
+    {
+      "epoch": 0,
+      "cal_dice": 0.8320176911653278,
+      "cal_biou": 0.5425308005202875,
+      "cal_sev": 6,
+      "cal_emp_zero_rate": 0.0,
+      "cal_emp_zero": 0,
+      "cal_emp_tot": 125,
+      "n_cal": 400
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.23867,
+      "cal_dice": 0.83101,
+      "cal_biou": 0.54324,
+      "cal_sev": 11,
+      "cal_emp_zero_rate": 0.328,
+      "epoch_sec": 133.8,
+      "peak_vram_mb": 1372.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 5e-05
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.20455,
+      "cal_dice": 0.82705,
+      "cal_biou": 0.5466,
+      "cal_sev": 19,
+      "cal_emp_zero_rate": 0.6,
+      "epoch_sec": 107.5,
+      "peak_vram_mb": 1372.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 4.91e-05
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.19925,
+      "cal_dice": 0.83653,
+      "cal_biou": 0.54782,
+      "cal_sev": 12,
+      "cal_emp_zero_rate": 0.344,
+      "epoch_sec": 83.8,
+      "peak_vram_mb": 1372.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 4.71e-05
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.18727,
+      "cal_dice": 0.8333,
+      "cal_biou": 0.54718,
+      "cal_sev": 23,
+      "cal_emp_zero_rate": 0.576,
+      "epoch_sec": 93.5,
+      "peak_vram_mb": 1372.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 4.42e-05
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.18064,
+      "cal_dice": 0.83754,
+      "cal_biou": 0.5578,
+      "cal_sev": 8,
+      "cal_emp_zero_rate": 0.632,
+      "epoch_sec": 143.9,
+      "peak_vram_mb": 1372.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 4.03e-05
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.17043,
+      "cal_dice": 0.83594,
+      "cal_biou": 0.5563,
+      "cal_sev": 14,
+      "cal_emp_zero_rate": 0.728,
+      "epoch_sec": 87.7,
+      "peak_vram_mb": 1372.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 3.58e-05
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.16111,
+      "cal_dice": 0.84037,
+      "cal_biou": 0.56706,
+      "cal_sev": 16,
+      "cal_emp_zero_rate": 0.616,
+      "epoch_sec": 84.6,
+      "peak_vram_mb": 1373.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 3.08e-05
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.15405,
+      "cal_dice": 0.8326,
+      "cal_biou": 0.5617,
+      "cal_sev": 25,
+      "cal_emp_zero_rate": 0.696,
+      "epoch_sec": 87.6,
+      "peak_vram_mb": 1373.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 2.56e-05
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.14757,
+      "cal_dice": 0.83589,
+      "cal_biou": 0.56265,
+      "cal_sev": 16,
+      "cal_emp_zero_rate": 0.712,
+      "epoch_sec": 87.2,
+      "peak_vram_mb": 1373.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 2.04e-05
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.14023,
+      "cal_dice": 0.83697,
+      "cal_biou": 0.56763,
+      "cal_sev": 13,
+      "cal_emp_zero_rate": 0.728,
+      "epoch_sec": 86.5,
+      "peak_vram_mb": 1373.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 1.55e-05
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.13374,
+      "cal_dice": 0.83464,
+      "cal_biou": 0.5621,
+      "cal_sev": 17,
+      "cal_emp_zero_rate": 0.744,
+      "epoch_sec": 86.1,
+      "peak_vram_mb": 1373.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 1.12e-05
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.12924,
+      "cal_dice": 0.83603,
+      "cal_biou": 0.56534,
+      "cal_sev": 18,
+      "cal_emp_zero_rate": 0.736,
+      "epoch_sec": 86.6,
+      "peak_vram_mb": 1373.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 7.5e-06
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.12511,
+      "cal_dice": 0.83486,
+      "cal_biou": 0.56459,
+      "cal_sev": 18,
+      "cal_emp_zero_rate": 0.776,
+      "epoch_sec": 87.0,
+      "peak_vram_mb": 1373.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 4.8e-06
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.12334,
+      "cal_dice": 0.83461,
+      "cal_biou": 0.56498,
+      "cal_sev": 17,
+      "cal_emp_zero_rate": 0.752,
+      "epoch_sec": 89.5,
+      "peak_vram_mb": 1373.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 3.1e-06
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.12112,
+      "cal_dice": 0.83455,
+      "cal_biou": 0.56551,
+      "cal_sev": 19,
+      "cal_emp_zero_rate": 0.752,
+      "epoch_sec": 84.0,
+      "peak_vram_mb": 1373.3,
+      "boxes_used": 2733,
+      "boxes_skipped": 1136,
+      "src_counts": {
+        "real_pred": 2100
+      },
+      "lr": 2.5e-06
+    }
+  ]
+}

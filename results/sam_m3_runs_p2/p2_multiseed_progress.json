@@ -1,0 +1,90 @@
+[
+  {
+    "tag": "real_pred_softmask_s43",
+    "status": "done",
+    "best_epoch": 7,
+    "best_cal_dice": 0.84037,
+    "elapsed_min": 24.64,
+    "out_dir": "D:\\CV2\\results\\sam_m3_runs_p2\\real_pred_softmask_s43"
+  },
+  {
+    "tag": "real_pred_softmask_s44",
+    "status": "done",
+    "best_epoch": 7,
+    "best_cal_dice": 0.84501,
+    "elapsed_min": 21.53,
+    "out_dir": "D:\\CV2\\results\\sam_m3_runs_p2\\real_pred_softmask_s44"
+  },
+  {
+    "tag": "mixed_pred_jitter_softmask_s43",
+    "status": "done",
+    "best_epoch": 14,
+    "best_cal_dice": 0.84552,
+    "elapsed_min": 21.79,
+    "out_dir": "D:\\CV2\\results\\sam_m3_runs_p2\\mixed_pred_jitter_softmask_s43"
+  },
+  {
+    "tag": "mixed_pred_jitter_softmask_s44",
+    "status": "done",
+    "best_epoch": 15,
+    "best_cal_dice": 0.8434,
+    "elapsed_min": 21.73,
+    "out_dir": "D:\\CV2\\results\\sam_m3_runs_p2\\mixed_pred_jitter_softmask_s44"
+  },
+  {
+    "tag": "real_pred_s43",
+    "status": "done",
+    "best_epoch": 11,
+    "best_cal_dice": 0.83059,
+    "elapsed_min": 17.45,
+    "out_dir": "D:\\CV2\\results\\sam_m3_runs_p2\\real_pred_s43"
+  },
+  {
+    "tag": "real_pred_s44",
+    "status": "done",
+    "best_epoch": 8,
+    "best_cal_dice": 0.83227,
+    "elapsed_min": 17.47,
+    "out_dir": "D:\\CV2\\results\\sam_m3_runs_p2\\real_pred_s44"
+  },
+  {
+    "tag": "jitter_gt_matched_clean_s42",
+    "status": "done",
+    "best_epoch": 13,
+    "best_cal_dice": 0.83267,
+    "elapsed_min": 18.08,
+    "out_dir": "D:\\CV2\\results\\sam_m3_runs_p2\\jitter_gt_matched_clean_s42"
+  },
+  {
+    "tag": "jitter_gt_matched_clean_s43",
+    "status": "done",
+    "best_epoch": 12,
+    "best_cal_dice": 0.82798,
+    "elapsed_min": 18.19,
+    "out_dir": "D:\\CV2\\results\\sam_m3_runs_p2\\jitter_gt_matched_clean_s43"
+  },
+  {
+    "tag": "jitter_gt_matched_clean_s44",
+    "status": "done",
+    "best_epoch": 14,
+    "best_cal_dice": 0.83283,
+    "elapsed_min": 18.16,
+    "out_dir": "D:\\CV2\\results\\sam_m3_runs_p2\\jitter_gt_matched_clean_s44"
+  },
+  {
+    "tag": "jitter_gt_no_empty_s43",
+    "status": "done",
+    "best_epoch": 15,
+    "best_cal_dice": 0.82953,
+    "elapsed_min": 17.32,
+    "out_dir": "D:\\CV2\\results\\sam_m3_runs_p2\\jitter_gt_no_empty_s43"
+  },
+  {
+    "tag": "jitter_gt_no_empty_s44",
+    "status": "done",
+    "best_epoch": 13,
+    "best_cal_dice": 0.83055,
+    "elapsed_min": 17.31,
+    "out_dir": "D:\\CV2\\results\\sam_m3_runs_p2\\jitter_gt_no_empty_s44"
+  }
+]

@@ -1,0 +1,220 @@
+======================================================================================================================================================
+P0 ADAPTIVE FALLBACK REPORT | Calibrated strictly on train_cal (N=400, cap=0.25%) | Validated on meta_dev (N=600)
+Winning family on train_cal 5-fold CV: box_fixed_noqe -> SharedAdapt = BoxFixed(0.65,noQE)
+======================================================================================================================================================
+
+[1] TRAIN_CAL 5-FOLD CROSS-CALIBRATION (real_pred, N=400, STRICTLY NO meta_dev PEEKING)
+Family                   | OOF Dice (dSINet) | OOF Sev | FullCal Dice Sev | FullCal Policy
+-----------------------------------------------------------------------------------------------------------------------------
+img_fixed                |  0.82487 +0.01209 |  2 (0.50%) |      0.82479   1 | ImgFixed(0.70)
+img_area_bin             |  0.82608 +0.01330 |  3 (0.75%) |      0.82683   1 | ImgAreaBin(0.40/0.65/0.70)
+img_area_log             |  0.82485 +0.01207 |  3 (0.75%) |      0.82541   1 | ImgAreaLog(t0=0.68,b=0.08)
+box_fixed_noqe           |  0.82534 +0.01256 |  1 (0.25%) |      0.82534   1 | BoxFixed(0.65,noQE)
+box_fixed_qe             |  0.82389 +0.01110 |  2 (0.50%) |      0.82338   1 | BoxFixed(0.70,qe=0.15)
+box_area_bin_qe          |  0.82593 +0.01315 |  5 (1.25%) |      0.82722   1 | BoxAreaBin(0.30/0.65/0.70,qe=0.15)
+box_area_log_qe          |  0.82396 +0.01117 |  5 (1.25%) |      0.82576   1 | BoxAreaLog(t0=0.65,b=0.12,noQE)
+box_area_log_qe_asym     |  0.82368 +0.01089 |  3 (0.75%) |      0.82372   1 | BoxAreaLog(t0=0.70,b=0.08,qe=0.15,da=0.05)
+
+[2] REAL_PRED ABLATION LADDER ON NC4K-meta-dev (N=600)
+Method                                 | Policy                             |   Dice (dSINet) |   BIoU    BF1 |     Sa     mE     wF    MAE | Sev | Rev(F/P/Ept) | netTP   dFP
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+1_SINet_V2                             | SINet-V2                           | 0.7995  +0.0000 | 0.5004 0.7187 | 0.8448 0.8979 0.7646 0.0485 |   0 |     0/ 0/  0 |    +0    +0
+4_Frozen__ImgFixed(0.70)               | ImgFixed(0.70)                     | 0.8052  +0.0058 | 0.5228 0.7163 | 0.8493 0.8868 0.7594 0.0533 |   6 |   146/ 0/  0 |    +7   +79
+real_pred__NoFB                        | NoFB                               | 0.8144  +0.0149 | 0.5478 0.7348 | 0.8542 0.8937 0.7802 0.0490 |  32 |     0/ 0/  0 |    +7   -19
+real_pred__ImgFixed(0.70)              | ImgFixed(0.70)                     | 0.8115  +0.0120 | 0.5402 0.7360 | 0.8544 0.9005 0.7776 0.0462 |   2 |   151/ 0/  0 |    +6   -16
+real_pred__LADDER_img_fixed            | ImgFixed(0.70)                     | 0.8115  +0.0120 | 0.5402 0.7360 | 0.8544 0.9005 0.7776 0.0462 |   2 |   151/ 0/  0 |    +6   -16
+real_pred__LADDER_img_area_bin         | ImgAreaBin(0.40/0.65/0.70)         | 0.8134  +0.0139 | 0.5437 0.7373 | 0.8557 0.9008 0.7799 0.0459 |   5 |   115/ 0/  0 |    +7   -11
+real_pred__LADDER_img_area_log         | ImgAreaLog(t0=0.68,b=0.08)         | 0.8119  +0.0125 | 0.5422 0.7366 | 0.8548 0.9001 0.7784 0.0461 |   4 |   129/ 0/  0 |    +9   -15
+real_pred__LADDER_box_fixed_noqe       | BoxFixed(0.65,noQE)                | 0.8117  +0.0122 | 0.5411 0.7357 | 0.8544 0.8998 0.7777 0.0461 |   7 |   96/164/  0 |    +2   +96
+real_pred__LADDER_box_fixed_qe         | BoxFixed(0.70,qe=0.15)             | 0.8108  +0.0113 | 0.5396 0.7349 | 0.8533 0.8978 0.7784 0.0461 |   3 |   72/130/279 |    +2  -153
+real_pred__LADDER_box_area_bin_qe      | BoxAreaBin(0.30/0.65/0.70,qe=0.15) | 0.8144  +0.0150 | 0.5445 0.7373 | 0.8556 0.8988 0.7820 0.0456 |   6 |    46/86/279 |    +8  -128
+real_pred__LADDER_box_area_log_qe      | BoxAreaLog(t0=0.65,b=0.12,noQE)    | 0.8121  +0.0126 | 0.5421 0.7363 | 0.8540 0.8996 0.7786 0.0464 |   7 |   81/170/  0 |    +5   +90
+real_pred__LADDER_box_area_log_qe_asym | BoxAreaLog(t0=0.70,b=0.08,qe=0.15,da=0.05) | 0.8115  +0.0120 | 0.5420 0.7365 | 0.8538 0.8978 0.7804 0.0456 |   4 |   62/127/279 |    +4  -159
+
+[3] CROSS-DECODER COMPARISON ON NC4K-meta-dev (SharedAdapt vs ImgFixed 0.70 vs NoFB)
+Method                                 | Policy                             |   Dice (dSINet) |   BIoU    BF1 |     Sa     mE     wF    MAE | Sev | Rev(F/P/Ept) | netTP   dFP
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+1_SINet_V2                             | SINet-V2                           | 0.7995  +0.0000 | 0.5004 0.7187 | 0.8448 0.8979 0.7646 0.0485 |   0 |     0/ 0/  0 |    +0    +0
+3_Frozen__NoFB                         | NoFB                               | 0.7918  -0.0077 | 0.5091 0.6949 | 0.8362 0.8685 0.7364 0.0635 |  58 |     0/ 0/  0 |    -8  +162
+4_Frozen__ImgFixed(0.70)               | ImgFixed(0.70)                     | 0.8052  +0.0058 | 0.5228 0.7163 | 0.8493 0.8868 0.7594 0.0533 |   6 |   146/ 0/  0 |    +7   +79
+4b_Frozen__SharedAdapt                 | BoxFixed(0.65,noQE)                | 0.8053  +0.0058 | 0.5227 0.7129 | 0.8489 0.8850 0.7580 0.0541 |  11 |   76/171/  0 |    +7  +105
+4c_Frozen__SharedBoxAreaBin            | BoxAreaBin(0.30/0.65/0.70,qe=0.15) | 0.8077  +0.0082 | 0.5254 0.7151 | 0.8495 0.8868 0.7615 0.0529 |   9 |    53/73/  0 |    +9   +59
+jitter_gt_no_empty__NoFB               | NoFB                               | 0.8101  +0.0106 | 0.5353 0.7203 | 0.8488 0.8932 0.7675 0.0505 |  34 |     0/ 0/  0 |    -2  +135
+jitter_gt_no_empty__ImgFixed(0.70)     | ImgFixed(0.70)                     | 0.8096  +0.0101 | 0.5342 0.7281 | 0.8518 0.8985 0.7709 0.0476 |   6 |   148/ 0/  0 |    +1   +80
+jitter_gt_no_empty__SharedAdapt        | BoxFixed(0.65,noQE)                | 0.8108  +0.0113 | 0.5361 0.7258 | 0.8522 0.8971 0.7719 0.0479 |  10 |   75/162/  0 |    -1  +123
+jitter_gt_no_empty__SharedBoxAreaBin   | BoxAreaBin(0.30/0.65/0.70,qe=0.15) | 0.8118  +0.0123 | 0.5372 0.7269 | 0.8514 0.8985 0.7733 0.0474 |  10 |    40/79/  0 |    +1   +71
+jitter_gt_no_empty__OwnCalAdapt        | BoxFixed(0.70,noQE)                | 0.8090  +0.0095 | 0.5333 0.7269 | 0.8515 0.8975 0.7709 0.0476 |   6 |  121/149/  0 |    -2   +98
+jitter_gt_matched__NoFB                | NoFB                               | 0.8133  +0.0138 | 0.5477 0.7352 | 0.8533 0.8973 0.7847 0.0477 |  34 |     0/ 0/  0 |    +5    -7
+jitter_gt_matched__ImgFixed(0.70)      | ImgFixed(0.70)                     | 0.8121  +0.0126 | 0.5431 0.7372 | 0.8548 0.9007 0.7814 0.0459 |   4 |   136/ 0/  0 |    +8    +9
+jitter_gt_matched__SharedAdapt         | BoxFixed(0.65,noQE)                | 0.8116  +0.0122 | 0.5435 0.7361 | 0.8536 0.9000 0.7809 0.0462 |  10 |   81/162/  0 |    +6   +94
+jitter_gt_matched__SharedBoxAreaBin    | BoxAreaBin(0.30/0.65/0.70,qe=0.15) | 0.8144  +0.0149 | 0.5454 0.7377 | 0.8547 0.9004 0.7851 0.0454 |   8 |    45/82/189 |   +11   -86
+jitter_gt_matched__OwnCalAdapt         | BoxFixed(0.70,noQE)                | 0.8106  +0.0111 | 0.5406 0.7349 | 0.8534 0.9000 0.7795 0.0463 |   4 |  116/148/  0 |    +4   +86
+jitter_gt_paired__NoFB                 | NoFB                               | 0.8115  +0.0120 | 0.5439 0.7331 | 0.8528 0.8943 0.7853 0.0474 |  37 |     0/ 0/  0 |    +2   -26
+jitter_gt_paired__ImgFixed(0.70)       | ImgFixed(0.70)                     | 0.8102  +0.0107 | 0.5359 0.7319 | 0.8533 0.8999 0.7796 0.0464 |   4 |   155/ 0/  0 |    +3   -38
+jitter_gt_paired__SharedAdapt          | BoxFixed(0.65,noQE)                | 0.8114  +0.0119 | 0.5386 0.7338 | 0.8536 0.9000 0.7807 0.0462 |  10 |   93/163/  0 |    +1   +93
+jitter_gt_paired__SharedBoxAreaBin     | BoxAreaBin(0.30/0.65/0.70,qe=0.15) | 0.8127  +0.0132 | 0.5405 0.7327 | 0.8542 0.8979 0.7842 0.0455 |  13 |    45/70/326 |    +2  -183
+jitter_gt_paired__OwnCalAdapt          | BoxFixed(0.75,noQE)                | 0.8081  +0.0087 | 0.5321 0.7321 | 0.8520 0.9001 0.7769 0.0466 |   0 |  173/129/  0 |    +1   +70
+real_pred__NoFB                        | NoFB                               | 0.8144  +0.0149 | 0.5478 0.7348 | 0.8542 0.8937 0.7802 0.0490 |  32 |     0/ 0/  0 |    +7   -19
+real_pred__ImgFixed(0.70)              | ImgFixed(0.70)                     | 0.8115  +0.0120 | 0.5402 0.7360 | 0.8544 0.9005 0.7776 0.0462 |   2 |   151/ 0/  0 |    +6   -16
+real_pred__SharedAdapt                 | BoxFixed(0.65,noQE)                | 0.8117  +0.0122 | 0.5411 0.7357 | 0.8544 0.8998 0.7777 0.0461 |   7 |   96/164/  0 |    +2   +96
+real_pred__SharedBoxAreaBin            | BoxAreaBin(0.30/0.65/0.70,qe=0.15) | 0.8144  +0.0150 | 0.5445 0.7373 | 0.8556 0.8988 0.7820 0.0456 |   6 |    46/86/279 |    +8  -128
+real_pred_boundary__NoFB               | NoFB                               | 0.8094  +0.0100 | 0.5418 0.7298 | 0.8532 0.8862 0.7691 0.0514 |  44 |     0/ 0/  0 |    -2   +81
+real_pred_boundary__ImgFixed(0.70)     | ImgFixed(0.70)                     | 0.8094  +0.0099 | 0.5362 0.7327 | 0.8542 0.8961 0.7710 0.0483 |   4 |   166/ 0/  0 |    +0   +39
+real_pred_boundary__SharedAdapt        | BoxFixed(0.65,noQE)                | 0.8099  +0.0105 | 0.5376 0.7325 | 0.8539 0.8950 0.7710 0.0486 |   8 |  107/155/  0 |    +2  +156
+real_pred_boundary__SharedBoxAreaBin   | BoxAreaBin(0.30/0.65/0.70,qe=0.15) | 0.8127  +0.0132 | 0.5406 0.7340 | 0.8555 0.8954 0.7752 0.0477 |   6 |    55/92/285 |    +5  -106
+real_pred_boundary__OwnCalAdapt        | BoxFixed(0.70,noQE)                | 0.8084  +0.0090 | 0.5344 0.7321 | 0.8535 0.8959 0.7708 0.0483 |   4 |  148/135/  0 |    +0  +141
+
+[4] SIZE-STRATIFIED (BY GT AREA) & MULTI-OBJECT BREAKDOWN ON meta_dev
+  -- GT Small(<2%) (N=37) --
+     1_SINet_V2                              : Dice=0.3606 (+0.0000) | BIoU=0.2431 | Sev=0
+     4_Frozen__ImgFixed(0.70)                : Dice=0.3649 (+0.0043) | BIoU=0.2607 | Sev=0
+     real_pred__NoFB                         : Dice=0.3790 (+0.0183) | BIoU=0.2892 | Sev=3
+     real_pred__ImgFixed(0.70)               : Dice=0.3646 (+0.0040) | BIoU=0.2564 | Sev=0
+     real_pred__LADDER_img_area_bin          : Dice=0.3722 (+0.0115) | BIoU=0.2709 | Sev=0
+     real_pred__LADDER_img_area_log          : Dice=0.3727 (+0.0121) | BIoU=0.2713 | Sev=0
+     real_pred__LADDER_box_fixed_noqe        : Dice=0.3716 (+0.0110) | BIoU=0.2708 | Sev=0
+     real_pred__LADDER_box_fixed_qe          : Dice=0.3679 (+0.0073) | BIoU=0.2617 | Sev=0
+     real_pred__LADDER_box_area_bin_qe       : Dice=0.3833 (+0.0227) | BIoU=0.2800 | Sev=0
+     real_pred__LADDER_box_area_log_qe       : Dice=0.3805 (+0.0198) | BIoU=0.2841 | Sev=0
+     jitter_gt_matched__ImgFixed(0.70)       : Dice=0.3692 (+0.0086) | BIoU=0.2647 | Sev=0
+     jitter_gt_matched__SharedAdapt          : Dice=0.3721 (+0.0115) | BIoU=0.2733 | Sev=1
+     jitter_gt_matched__SharedBoxAreaBin     : Dice=0.3818 (+0.0211) | BIoU=0.2768 | Sev=2
+  -- GT Medium(2-15%) (N=343) --
+     1_SINet_V2                              : Dice=0.8082 (+0.0000) | BIoU=0.5343 | Sev=0
+     4_Frozen__ImgFixed(0.70)                : Dice=0.8171 (+0.0089) | BIoU=0.5733 | Sev=3
+     real_pred__NoFB                         : Dice=0.8272 (+0.0190) | BIoU=0.5872 | Sev=18
+     real_pred__ImgFixed(0.70)               : Dice=0.8204 (+0.0122) | BIoU=0.5757 | Sev=1
+     real_pred__LADDER_img_area_bin          : Dice=0.8217 (+0.0135) | BIoU=0.5789 | Sev=4
+     real_pred__LADDER_img_area_log          : Dice=0.8204 (+0.0122) | BIoU=0.5772 | Sev=3
+     real_pred__LADDER_box_fixed_noqe        : Dice=0.8193 (+0.0111) | BIoU=0.5751 | Sev=5
+     real_pred__LADDER_box_fixed_qe          : Dice=0.8206 (+0.0124) | BIoU=0.5757 | Sev=2
+     real_pred__LADDER_box_area_bin_qe       : Dice=0.8230 (+0.0148) | BIoU=0.5798 | Sev=5
+     real_pred__LADDER_box_area_log_qe       : Dice=0.8209 (+0.0127) | BIoU=0.5771 | Sev=5
+     jitter_gt_matched__ImgFixed(0.70)       : Dice=0.8234 (+0.0152) | BIoU=0.5851 | Sev=1
+     jitter_gt_matched__SharedAdapt          : Dice=0.8231 (+0.0149) | BIoU=0.5837 | Sev=3
+     jitter_gt_matched__SharedBoxAreaBin     : Dice=0.8258 (+0.0176) | BIoU=0.5870 | Sev=3
+  -- GT Large(>=15%) (N=220) --
+     1_SINet_V2                              : Dice=0.8597 (+0.0000) | BIoU=0.4908 | Sev=0
+     4_Frozen__ImgFixed(0.70)                : Dice=0.8608 (+0.0011) | BIoU=0.4882 | Sev=3
+     real_pred__NoFB                         : Dice=0.8675 (+0.0079) | BIoU=0.5298 | Sev=11
+     real_pred__ImgFixed(0.70)               : Dice=0.8727 (+0.0131) | BIoU=0.5325 | Sev=1
+     real_pred__LADDER_img_area_bin          : Dice=0.8748 (+0.0151) | BIoU=0.5347 | Sev=1
+     real_pred__LADDER_img_area_log          : Dice=0.8726 (+0.0129) | BIoU=0.5333 | Sev=1
+     real_pred__LADDER_box_fixed_noqe        : Dice=0.8737 (+0.0141) | BIoU=0.5336 | Sev=2
+     real_pred__LADDER_box_fixed_qe          : Dice=0.8700 (+0.0103) | BIoU=0.5300 | Sev=1
+     real_pred__LADDER_box_area_bin_qe       : Dice=0.8735 (+0.0139) | BIoU=0.5340 | Sev=1
+     real_pred__LADDER_box_area_log_qe       : Dice=0.8709 (+0.0112) | BIoU=0.5310 | Sev=2
+     jitter_gt_matched__ImgFixed(0.70)       : Dice=0.8689 (+0.0092) | BIoU=0.5243 | Sev=3
+     jitter_gt_matched__SharedAdapt          : Dice=0.8677 (+0.0081) | BIoU=0.5262 | Sev=6
+     jitter_gt_matched__SharedBoxAreaBin     : Dice=0.8693 (+0.0096) | BIoU=0.5257 | Sev=3
+  -- Multi-Object (n_gt>=2, N=54) --
+     1_SINet_V2                              : Dice=0.7733 (+0.0000) | BIoU=0.4997 | Sev=0 | dFP=+0
+     4_Frozen__ImgFixed(0.70)                : Dice=0.7820 (+0.0087) | BIoU=0.5153 | Sev=1 | dFP=-8
+     real_pred__NoFB                         : Dice=0.7899 (+0.0166) | BIoU=0.5320 | Sev=2 | dFP=-6
+     real_pred__ImgFixed(0.70)               : Dice=0.7830 (+0.0097) | BIoU=0.5172 | Sev=0 | dFP=+0
+     real_pred__LADDER_img_area_bin          : Dice=0.7905 (+0.0172) | BIoU=0.5271 | Sev=0 | dFP=-1
+     real_pred__LADDER_img_area_log          : Dice=0.7848 (+0.0115) | BIoU=0.5212 | Sev=0 | dFP=+2
+     real_pred__LADDER_box_fixed_noqe        : Dice=0.7850 (+0.0117) | BIoU=0.5206 | Sev=0 | dFP=+9
+     real_pred__LADDER_box_fixed_qe          : Dice=0.7844 (+0.0111) | BIoU=0.5187 | Sev=0 | dFP=-16
+     real_pred__LADDER_box_area_bin_qe       : Dice=0.7896 (+0.0164) | BIoU=0.5282 | Sev=0 | dFP=-16
+     real_pred__LADDER_box_area_log_qe       : Dice=0.7884 (+0.0151) | BIoU=0.5250 | Sev=0 | dFP=+11
+     jitter_gt_matched__ImgFixed(0.70)       : Dice=0.7870 (+0.0137) | BIoU=0.5271 | Sev=1 | dFP=-6
+     jitter_gt_matched__SharedAdapt          : Dice=0.7835 (+0.0102) | BIoU=0.5244 | Sev=1 | dFP=+1
+     jitter_gt_matched__SharedBoxAreaBin     : Dice=0.7864 (+0.0131) | BIoU=0.5277 | Sev=1 | dFP=-19
+
+[5] DIRECT PAIRWISE PAIRED SIGNIFICANCE TESTS ON meta_dev (N=600)
+  real_pred__SharedAdapt vs real_pred__ImgFixed(0.70)
+     Dice diff=+0.00019 CI95=[-0.00164, 0.00211] Wilcoxon p=2.217e-03 (+51/-121)
+     BIoU diff=+0.00092 CI95=[-0.00209, 0.00419] Wilcoxon p=1.591e-02
+  real_pred__LADDER_box_area_bin_qe vs real_pred__ImgFixed(0.70)
+     Dice diff=+0.00296 CI95=[0.00073, 0.00524] Wilcoxon p=1.520e-02 (+68/-53)
+     BIoU diff=+0.00431 CI95=[0.00135, 0.00766] Wilcoxon p=4.909e-03
+  real_pred__LADDER_box_area_log_qe vs real_pred__ImgFixed(0.70)
+     Dice diff=+0.00059 CI95=[-0.00141, 0.00265] Wilcoxon p=2.485e-02 (+64/-119)
+     BIoU diff=+0.00195 CI95=[-0.00102, 0.00519] Wilcoxon p=1.057e-01
+  real_pred__LADDER_box_fixed_qe vs real_pred__LADDER_box_fixed_noqe
+     Dice diff=-0.00085 CI95=[-0.00279, 0.00098] Wilcoxon p=7.482e-02 (+111/-63)
+     BIoU diff=-0.00151 CI95=[-0.00451, 0.00125] Wilcoxon p=7.388e-02
+  real_pred__LADDER_box_area_bin_qe vs real_pred__LADDER_img_area_bin
+     Dice diff=+0.00101 CI95=[-0.00054, 0.00268] Wilcoxon p=6.571e-01 (+43/-49)
+     BIoU diff=+0.00078 CI95=[-0.00111, 0.00265] Wilcoxon p=3.663e-01
+  jitter_gt_matched__SharedAdapt vs jitter_gt_matched__ImgFixed(0.70)
+     Dice diff=-0.00046 CI95=[-0.00226, 0.00143] Wilcoxon p=3.109e-03 (+57/-108)
+     BIoU diff=+0.00041 CI95=[-0.00148, 0.00257] Wilcoxon p=3.747e-02
+  jitter_gt_matched__SharedBoxAreaBin vs jitter_gt_matched__ImgFixed(0.70)
+     Dice diff=+0.00229 CI95=[0.00023, 0.00462] Wilcoxon p=1.896e-01 (+53/-51)
+     BIoU diff=+0.00235 CI95=[0.00028, 0.00461] Wilcoxon p=5.984e-02
+  real_pred__NoFB vs jitter_gt_matched__NoFB
+     Dice diff=+0.00109 CI95=[-0.00393, 0.00646] Wilcoxon p=6.821e-01 (+281/-302)
+     BIoU diff=+0.00009 CI95=[-0.0066, 0.00692] Wilcoxon p=5.544e-01
+  real_pred__SharedAdapt vs jitter_gt_matched__SharedAdapt
+     Dice diff=+0.00002 CI95=[-0.00298, 0.00299] Wilcoxon p=2.870e-01 (+245/-282)
+     BIoU diff=-0.00235 CI95=[-0.00757, 0.00286] Wilcoxon p=1.850e-01
+  real_pred__SharedBoxAreaBin vs jitter_gt_matched__SharedBoxAreaBin
+     Dice diff=+0.00004 CI95=[-0.00316, 0.00333] Wilcoxon p=5.413e-01 (+265/-286)
+     BIoU diff=-0.00089 CI95=[-0.00617, 0.00454] Wilcoxon p=3.983e-01
+  jitter_gt_matched__SharedBoxAreaBin vs jitter_gt_no_empty__SharedBoxAreaBin
+     Dice diff=+0.00257 CI95=[-0.0005, 0.00565] Wilcoxon p=1.755e-01 (+284/-269)
+     BIoU diff=+0.00824 CI95=[0.00323, 0.01334] Wilcoxon p=8.210e-04
+  real_pred__SharedAdapt vs 4_Frozen__ImgFixed(0.70)
+     Dice diff=+0.00642 CI95=[0.00302, 0.00992] Wilcoxon p=7.491e-08 (+326/-192)
+     BIoU diff=+0.01830 CI95=[0.0111, 0.02484] Wilcoxon p=2.068e-09
+  real_pred__SharedBoxAreaBin vs 4c_Frozen__SharedBoxAreaBin
+     Dice diff=+0.00677 CI95=[0.00296, 0.01026] Wilcoxon p=4.373e-08 (+349/-211)
+     BIoU diff=+0.01913 CI95=[0.01209, 0.02593] Wilcoxon p=1.902e-09
+
+[6] REPRESENTATIVE CASE 1-5 TRACES (real_pred on meta_dev)
+  ID=4560 | SINet Dice=0.7107 BIoU=0.3820 | sinet_af=0.0881 | raw_iou_img=0.5936
+     box[0] (single_instance ): c_af=0.0881, loc_iou=0.5936, ratio=1.567, prec=0.610, pred_iou=0.9051
+     -> NoFB                : Dice=0.9448 BIoU=0.5858 empty_fp_px=   0 rev_flags=None act={'img_reverted': 0, 'img_partial': 0, 'boxes_reverted': 0, 'boxes_empty_pt': 0}
+     -> ImgFixed(0.70)      : Dice=0.7107 BIoU=0.3820 empty_fp_px=   0 rev_flags=None act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 1, 'boxes_empty_pt': 0}
+     -> ImgAreaLog          : Dice=0.7107 BIoU=0.3820 empty_fp_px=   0 rev_flags=None act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 1, 'boxes_empty_pt': 0}
+     -> BoxFixed_NoQE       : Dice=0.7107 BIoU=0.3820 empty_fp_px=   0 rev_flags=[True] act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 1, 'boxes_empty_pt': 0}
+     -> BoxFixed_QE         : Dice=0.7107 BIoU=0.3820 empty_fp_px=   0 rev_flags=[True] act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 1, 'boxes_empty_pt': 0}
+     -> BoxAreaLog_QE       : Dice=0.7107 BIoU=0.3820 empty_fp_px=   0 rev_flags=[True] act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 1, 'boxes_empty_pt': 0}
+     -> BoxAreaBin_QE       : Dice=0.7107 BIoU=0.3820 empty_fp_px=   0 rev_flags=[True] act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 1, 'boxes_empty_pt': 0}
+     -> BoxAreaLog_QE_Asym  : Dice=0.7107 BIoU=0.3820 empty_fp_px=   0 rev_flags=[True] act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 1, 'boxes_empty_pt': 0}
+  ID=3986 | SINet Dice=0.6177 BIoU=0.3132 | sinet_af=0.0589 | raw_iou_img=0.4900
+     box[0] (single_instance ): c_af=0.0517, loc_iou=0.5561, ratio=0.606, prec=0.947, pred_iou=0.8655
+     box[1] (empty           ): c_af=0.0067, loc_iou=0.0000, ratio=0.000, prec=0.000, pred_iou=-0.0049
+     -> NoFB                : Dice=0.8671 BIoU=0.6656 empty_fp_px=   0 rev_flags=None act={'img_reverted': 0, 'img_partial': 0, 'boxes_reverted': 0, 'boxes_empty_pt': 0}
+     -> ImgFixed(0.70)      : Dice=0.6177 BIoU=0.3132 empty_fp_px=3100 rev_flags=None act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 2, 'boxes_empty_pt': 0}
+     -> ImgAreaLog          : Dice=0.6177 BIoU=0.3132 empty_fp_px=3100 rev_flags=None act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 2, 'boxes_empty_pt': 0}
+     -> BoxFixed_NoQE       : Dice=0.6177 BIoU=0.3132 empty_fp_px=3100 rev_flags=[True, True] act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 2, 'boxes_empty_pt': 0}
+     -> BoxFixed_QE         : Dice=0.6699 BIoU=0.3568 empty_fp_px=   0 rev_flags=[True, False] act={'img_reverted': 0, 'img_partial': 1, 'boxes_reverted': 1, 'boxes_empty_pt': 1}
+     -> BoxAreaLog_QE       : Dice=0.6177 BIoU=0.3132 empty_fp_px=3100 rev_flags=[True, True] act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 2, 'boxes_empty_pt': 0}
+     -> BoxAreaBin_QE       : Dice=0.6699 BIoU=0.3568 empty_fp_px=   0 rev_flags=[True, False] act={'img_reverted': 0, 'img_partial': 1, 'boxes_reverted': 1, 'boxes_empty_pt': 1}
+     -> BoxAreaLog_QE_Asym  : Dice=0.6699 BIoU=0.3568 empty_fp_px=   0 rev_flags=[True, False] act={'img_reverted': 0, 'img_partial': 1, 'boxes_reverted': 1, 'boxes_empty_pt': 1}
+  ID=4212 | SINet Dice=0.9540 BIoU=0.7912 | sinet_af=0.1048 | raw_iou_img=0.4219
+     box[0] (single_instance ): c_af=0.1048, loc_iou=0.4219, ratio=2.267, prec=0.428, pred_iou=0.8174
+     -> NoFB                : Dice=0.6005 BIoU=0.3576 empty_fp_px=   0 rev_flags=None act={'img_reverted': 0, 'img_partial': 0, 'boxes_reverted': 0, 'boxes_empty_pt': 0}
+     -> ImgFixed(0.70)      : Dice=0.9540 BIoU=0.7912 empty_fp_px=   0 rev_flags=None act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 1, 'boxes_empty_pt': 0}
+     -> ImgAreaLog          : Dice=0.9540 BIoU=0.7912 empty_fp_px=   0 rev_flags=None act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 1, 'boxes_empty_pt': 0}
+     -> BoxFixed_NoQE       : Dice=0.9540 BIoU=0.7912 empty_fp_px=   0 rev_flags=[True] act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 1, 'boxes_empty_pt': 0}
+     -> BoxFixed_QE         : Dice=0.9540 BIoU=0.7912 empty_fp_px=   0 rev_flags=[True] act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 1, 'boxes_empty_pt': 0}
+     -> BoxAreaLog_QE       : Dice=0.9540 BIoU=0.7912 empty_fp_px=   0 rev_flags=[True] act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 1, 'boxes_empty_pt': 0}
+     -> BoxAreaBin_QE       : Dice=0.9540 BIoU=0.7912 empty_fp_px=   0 rev_flags=[True] act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 1, 'boxes_empty_pt': 0}
+     -> BoxAreaLog_QE_Asym  : Dice=0.9540 BIoU=0.7912 empty_fp_px=   0 rev_flags=[True] act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 1, 'boxes_empty_pt': 0}
+  ID=4977 | SINet Dice=0.1382 BIoU=0.0746 | sinet_af=0.0465 | raw_iou_img=0.2192
+     box[0] (single_instance ): c_af=0.0232, loc_iou=0.0901, ratio=0.170, prec=0.570, pred_iou=0.0010
+     box[1] (low_cov_fragment): c_af=0.0116, loc_iou=0.0401, ratio=0.053, prec=0.763, pred_iou=0.0449
+     box[2] (low_cov_fragment): c_af=0.0112, loc_iou=0.5463, ratio=1.282, prec=0.629, pred_iou=0.2230
+     -> NoFB                : Dice=0.0407 BIoU=0.0269 empty_fp_px=   0 rev_flags=None act={'img_reverted': 0, 'img_partial': 0, 'boxes_reverted': 0, 'boxes_empty_pt': 0}
+     -> ImgFixed(0.70)      : Dice=0.1382 BIoU=0.0746 empty_fp_px=   0 rev_flags=None act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 3, 'boxes_empty_pt': 0}
+     -> ImgAreaLog          : Dice=0.1382 BIoU=0.0746 empty_fp_px=   0 rev_flags=None act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 3, 'boxes_empty_pt': 0}
+     -> BoxFixed_NoQE       : Dice=0.1382 BIoU=0.0746 empty_fp_px=   0 rev_flags=[True, True, True] act={'img_reverted': 1, 'img_partial': 0, 'boxes_reverted': 3, 'boxes_empty_pt': 0}
+     -> BoxFixed_QE         : Dice=0.1325 BIoU=0.0704 empty_fp_px=   0 rev_flags=[True, False, True] act={'img_reverted': 0, 'img_partial': 1, 'boxes_reverted': 2, 'boxes_empty_pt': 1}
+     -> BoxAreaLog_QE       : Dice=0.1398 BIoU=0.0758 empty_fp_px=   0 rev_flags=[True, True, False] act={'img_reverted': 0, 'img_partial': 1, 'boxes_reverted': 2, 'boxes_empty_pt': 0}
+     -> BoxAreaBin_QE       : Dice=0.1340 BIoU=0.0715 empty_fp_px=   0 rev_flags=[True, False, False] act={'img_reverted': 0, 'img_partial': 1, 'boxes_reverted': 1, 'boxes_empty_pt': 1}
+     -> BoxAreaLog_QE_Asym  : Dice=0.1325 BIoU=0.0704 empty_fp_px=   0 rev_flags=[True, False, True] act={'img_reverted': 0, 'img_partial': 1, 'boxes_reverted': 2, 'boxes_empty_pt': 1}
+  ID=4650 | SINet Dice=0.8797 BIoU=0.3864 | sinet_af=0.1543 | raw_iou_img=0.7959
+     box[0] (single_instance ): c_af=0.1517, loc_iou=0.8076, ratio=1.103, prec=0.852, pred_iou=0.9296
+     box[1] (empty           ): c_af=0.0019, loc_iou=0.0000, ratio=0.000, prec=0.000, pred_iou=0.0285
+     -> NoFB                : Dice=0.9669 BIoU=0.7148 empty_fp_px=   0 rev_flags=None act={'img_reverted': 0, 'img_partial': 0, 'boxes_reverted': 0, 'boxes_empty_pt': 0}
+     -> ImgFixed(0.70)      : Dice=0.9669 BIoU=0.7148 empty_fp_px=   0 rev_flags=None act={'img_reverted': 0, 'img_partial': 0, 'boxes_reverted': 0, 'boxes_empty_pt': 0}
+     -> ImgAreaLog          : Dice=0.9669 BIoU=0.7148 empty_fp_px=   0 rev_flags=None act={'img_reverted': 0, 'img_partial': 0, 'boxes_reverted': 0, 'boxes_empty_pt': 0}
+     -> BoxFixed_NoQE       : Dice=0.9615 BIoU=0.6959 empty_fp_px=1037 rev_flags=[False, True] act={'img_reverted': 0, 'img_partial': 1, 'boxes_reverted': 1, 'boxes_empty_pt': 0}
+     -> BoxFixed_QE         : Dice=0.9669 BIoU=0.7148 empty_fp_px=   0 rev_flags=[False, False] act={'img_reverted': 0, 'img_partial': 0, 'boxes_reverted': 0, 'boxes_empty_pt': 1}
+     -> BoxAreaLog_QE       : Dice=0.9615 BIoU=0.6959 empty_fp_px=1037 rev_flags=[False, True] act={'img_reverted': 0, 'img_partial': 1, 'boxes_reverted': 1, 'boxes_empty_pt': 0}
+     -> BoxAreaBin_QE       : Dice=0.9669 BIoU=0.7148 empty_fp_px=   0 rev_flags=[False, False] act={'img_reverted': 0, 'img_partial': 0, 'boxes_reverted': 0, 'boxes_empty_pt': 1}
+     -> BoxAreaLog_QE_Asym  : Dice=0.9669 BIoU=0.7148 empty_fp_px=   0 rev_flags=[False, False] act={'img_reverted': 0, 'img_partial': 0, 'boxes_reverted': 0, 'boxes_empty_pt': 1}
